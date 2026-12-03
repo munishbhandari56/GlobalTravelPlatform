@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Search,
   MapPin,
@@ -19,10 +20,21 @@ import {
 } from "lucide-react";
 
 const destinations = [
-  { name: "Manali", region: "Himachal Pradesh", image: "photo-1626621341517-bbf3d9990a23", tag: "Popular" },
-  { name: "Shimla", region: "Himachal Pradesh", image: "photo-1597074866923-dc0589150358", tag: "Hill Station" },
-  { name: "Dharamshala", region: "Himachal Pradesh", image: "photo-1655469795982-40b85d7faf92", tag: "Nature" },
-  { name: "Spiti Valley", region: "Himachal Pradesh", image: "photo-1500530855697-b586d89ba3ee", tag: "Adventure" },
+  { name: "Shimla", region: "Himachal Pradesh", image: "photo-1597074866923-dc0589150358", tag: "Hill Station", description: "Colonial charm, pine-scented walks and mountain views from the Queen of Hills.", dayTrip: "Pair with Kufri for an easy day out." },
+  { name: "Manali", region: "Himachal Pradesh", image: "photo-1626621341517-bbf3d9990a23", tag: "Popular", description: "A lively mountain escape with riverside cafés, forest trails and alpine scenery.", dayTrip: "Solang Valley makes a popular day trip." },
+  { name: "Dharamshala", region: "Himachal Pradesh", image: "photo-1655469795982-40b85d7faf92", tag: "Culture & Nature", description: "Find Tibetan culture, cedar forests and far-reaching views of the Dhauladhar range.", dayTrip: "McLeod Ganj is a nearby half-day visit." },
+  { name: "Dalhousie", region: "Himachal Pradesh", image: "photo-1500530855697-b586d89ba3ee", tag: "Scenic Escape", description: "A peaceful hill town of old-world streets, meadows and grand Himalayan panoramas.", dayTrip: "Khajjiar is a classic day trip nearby." },
+];
+
+const moreDestinations = [
+  { name: "Kasol", slug: "kasol", image: "photo-1500530855697-b586d89ba3ee", description: "Riverside cafés and pine forests in the Parvati Valley.", tripNote: "A relaxed day visit from Manali or Kullu; allow extra time for road conditions." },
+  { name: "Kasauli", slug: "kasauli", image: "photo-1519681393784-d120267933ba", description: "Quiet colonial lanes, oak woods and sunset views in the lower Himalayas.", tripNote: "An easy day out from Shimla or Chandigarh." },
+  { name: "Kullu", slug: "kullu", image: "photo-1470770841072-f978cf4d019e", description: "A broad river valley known for orchards, temples and mountain scenery.", tripNote: "Convenient to combine with Manali in a day." },
+  { name: "Spiti Valley", slug: "spiti-valley", image: "photo-1464822759023-fed622ff2c3b", description: "A dramatic high-altitude desert of monasteries, stark peaks and open skies.", tripNote: "Plan several days; it is too far for an intra-day trip." },
+  { name: "Kinnaur", slug: "kinnaur", image: "photo-1464278533981-50106e6176b1", description: "Remote mountain villages, apple orchards and striking snow-capped peaks.", tripNote: "Best explored over multiple days from Shimla." },
+  { name: "Chitkul", slug: "chitkul", image: "photo-1500534623283-312aade485b7", description: "A beautiful last-village setting beside the Baspa River in Kinnaur.", tripNote: "A full day from Sangla; stay overnight for a more comfortable visit." },
+  { name: "Bir Billing", slug: "bir-billing", image: "photo-1500530855697-b586d89ba3ee", description: "A laid-back mountain village famed for paragliding and monastery visits.", tripNote: "A full day works well from Dharamshala or Palampur." },
+  { name: "Chamba", slug: "chamba", image: "photo-1470252649378-9c29740c9fa8", description: "An old hill town with ornate temples, local crafts and a lovely river valley.", tripNote: "Pair with Dalhousie for a long, scenic day trip." },
 ];
 
 const services = [
@@ -168,18 +180,45 @@ export default function Home() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((place) => (
-            <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-2 hover:shadow-xl">
-              <div className="relative h-64 overflow-hidden">
+            <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+              <div className="relative h-56 overflow-hidden">
                 <img src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={place.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                 <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#1f6b57]">{place.tag}</span>
               </div>
               <div className="p-5">
                 <h3 className="text-xl font-extrabold text-[#12304a]">{place.name}</h3>
                 <p className="mt-2 flex items-center gap-1 text-sm text-slate-500"><MapPin size={14} /> {place.region}</p>
+                <p className="mt-3 min-h-12 text-sm leading-6 text-slate-600">{place.description}</p>
+                <p className="mt-3 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><span className="font-bold">Nearby:</span> {place.dayTrip}</p>
                 <a href="#search" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1f6b57]">Explore destination <ArrowRight size={16} /></a>
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-20 border-t border-slate-200 pt-14">
+          <div className="mb-8 max-w-2xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b57]">More mountain escapes</p>
+            <h3 className="mt-3 text-2xl font-black text-[#12304a] md:text-3xl">Explore More Destinations in Himachal Pradesh</h3>
+            <p className="mt-3 text-sm leading-6 text-slate-500">From easy valley outings to longer high-mountain journeys, find a route that fits your trip.</p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {moreDestinations.map((place) => (
+              <Link key={place.name} href={`/destinations/${place.slug}`} className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+              <article className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="relative h-44 overflow-hidden">
+                  <img src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={`${place.name}, Himachal Pradesh`} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071b2d]/45 to-transparent" />
+                  <h4 className="absolute bottom-4 left-4 text-xl font-extrabold text-white drop-shadow">{place.name}</h4>
+                </div>
+                <div className="p-4">
+                  <p className="min-h-12 text-sm leading-6 text-slate-600">{place.description}</p>
+                  <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500"><span className="font-bold text-[#1f6b57]">Trip idea:</span> {place.tripNote}</p>
+                </div>
+              </article>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
