@@ -1,8 +1,11 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { photoCredits } from "@/data/destinations";
+import { regionGuides } from "@/data/region-guides";
 import {
   Search,
   MapPin,
@@ -17,6 +20,8 @@ import {
   Menu,
   Globe,
   Sparkles,
+  Copy,
+  Send,
 } from "lucide-react";
 
 const destinations = [
@@ -27,15 +32,21 @@ const destinations = [
 ];
 
 const moreDestinations = [
-  { name: "Kasol", slug: "kasol", image: "photo-1500530855697-b586d89ba3ee", description: "Riverside cafés and pine forests in the Parvati Valley.", tripNote: "A relaxed day visit from Manali or Kullu; allow extra time for road conditions." },
-  { name: "Kasauli", slug: "kasauli", image: "photo-1519681393784-d120267933ba", description: "Quiet colonial lanes, oak woods and sunset views in the lower Himalayas.", tripNote: "An easy day out from Shimla or Chandigarh." },
-  { name: "Kullu", slug: "kullu", image: "photo-1470770841072-f978cf4d019e", description: "A broad river valley known for orchards, temples and mountain scenery.", tripNote: "Convenient to combine with Manali in a day." },
-  { name: "Spiti Valley", slug: "spiti-valley", image: "photo-1464822759023-fed622ff2c3b", description: "A dramatic high-altitude desert of monasteries, stark peaks and open skies.", tripNote: "Plan several days; it is too far for an intra-day trip." },
-  { name: "Kinnaur", slug: "kinnaur", image: "photo-1464278533981-50106e6176b1", description: "Remote mountain villages, apple orchards and striking snow-capped peaks.", tripNote: "Best explored over multiple days from Shimla." },
-  { name: "Chitkul", slug: "chitkul", image: "photo-1500534623283-312aade485b7", description: "A beautiful last-village setting beside the Baspa River in Kinnaur.", tripNote: "A full day from Sangla; stay overnight for a more comfortable visit." },
-  { name: "Bir Billing", slug: "bir-billing", image: "photo-1500530855697-b586d89ba3ee", description: "A laid-back mountain village famed for paragliding and monastery visits.", tripNote: "A full day works well from Dharamshala or Palampur." },
-  { name: "Chamba", slug: "chamba", image: "photo-1470252649378-9c29740c9fa8", description: "An old hill town with ornate temples, local crafts and a lovely river valley.", tripNote: "Pair with Dalhousie for a long, scenic day trip." },
+  { name: "Kasol", slug: "kasol", photoKey: "kasol/kasol.jpg", description: "Riverside cafés and pine forests in the Parvati Valley.", tripNote: "A relaxed day visit from Manali or Kullu; allow extra time for road conditions." },
+  { name: "Kasauli", slug: "kasauli", photoKey: "kasauli/kasauli.jpg", description: "Quiet colonial lanes, oak woods and sunset views in the lower Himalayas.", tripNote: "An easy day out from Shimla or Chandigarh." },
+  { name: "Kullu", slug: "kullu", photoKey: "kullu/kullu.jpg", description: "A broad river valley known for orchards, temples and mountain scenery.", tripNote: "Convenient to combine with Manali in a day." },
+  { name: "Spiti Valley", slug: "spiti-valley", photoKey: "spiti-valley/spiti-valley.jpg", description: "A dramatic high-altitude desert of monasteries, stark peaks and open skies.", tripNote: "Plan several days; it is too far for an intra-day trip." },
+  { name: "Kinnaur", slug: "kinnaur", photoKey: "kinnaur/kinnaur.jpg", description: "Remote mountain villages, apple orchards and striking snow-capped peaks.", tripNote: "Best explored over multiple days from Shimla." },
+  { name: "Chitkul", slug: "chitkul", photoKey: "chitkul/chitkul.jpg", description: "A beautiful last-village setting beside the Baspa River in Kinnaur.", tripNote: "A full day from Sangla; stay overnight for a more comfortable visit." },
+  { name: "Bir Billing", slug: "bir-billing", photoKey: "bir-billing/bir-billing.jpg", description: "A laid-back mountain village famed for paragliding and monastery visits.", tripNote: "A full day works well from Dharamshala or Palampur." },
+  { name: "Chamba", slug: "chamba", photoKey: "chamba/chamba-himachal-pradesh.jpg", description: "An old hill town with ornate temples, local crafts and a lovely river valley.", tripNote: "Pair with Dalhousie for a long, scenic day trip." },
 ];
+
+type MoreDestinationCard = (typeof moreDestinations)[number] & {
+  imageUrl?: string | null;
+  missingReason?: string | null;
+  fromDatabase?: boolean;
+};
 
 const services = [
   { icon: Mountain, title: "Tour Packages", description: "Discover handpicked holiday experiences." },
@@ -45,13 +56,151 @@ const services = [
 ];
 
 export default function Home() {
+  const [moreDestinationCards, setMoreDestinationCards] = useState<MoreDestinationCard[]>(moreDestinations);
   const [language, setLanguage] = useState("EN");
   const [destination, setDestination] = useState("");
   const [travelDate, setTravelDate] = useState("");
   const [travelers, setTravelers] = useState("2 Travelers");
+  const [startLocation, setStartLocation] = useState("");
+  const [tripDays, setTripDays] = useState("3 days");
+  const [interests, setInterests] = useState("Nature and culture");
+  const [pace, setPace] = useState("Balanced");
+  const [travelerType, setTravelerType] = useState("Family");
+  const [budget, setBudget] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [tripDraft, setTripDraft] = useState<string | null>(null);
+  const [copiedDraft, setCopiedDraft] = useState(false);
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactConsent, setContactConsent] = useState(false);
+  const [isEnquirySubmitting, setIsEnquirySubmitting] = useState(false);
+  const [enquirySubmitted, setEnquirySubmitted] = useState(false);
+  const [enquiryMessage, setEnquiryMessage] = useState("");
+  const [submissionKey, setSubmissionKey] = useState<string | null>(null);
+  const [companyWebsite, setCompanyWebsite] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    fetch("/api/destinations", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Destination data is not available.");
+        return response.json() as Promise<{ destinations: Array<{ slug: string; description: string; experience: string; photoKey: string | null; imageUrl: string | null; missingReason: string | null }> }>;
+      })
+      .then(({ destinations: databaseDestinations }) => {
+        if (!active) return;
+        const bySlug = new Map(databaseDestinations.map((destination) => [destination.slug, destination]));
+        setMoreDestinationCards((current) => current.map((place) => {
+          const destination = bySlug.get(place.slug);
+          if (!destination) return place;
+          return {
+            ...place,
+            description: destination.description || place.description,
+            tripNote: destination.experience || place.tripNote,
+            photoKey: destination.photoKey ?? place.photoKey,
+            imageUrl: destination.imageUrl,
+            missingReason: destination.missingReason,
+            fromDatabase: true,
+          };
+        }));
+      })
+      .catch(() => {
+        // Keep the bundled destination catalog available when Supabase is not configured.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const hindi = language === "HI";
+
+  function showTripDraft() {
+    const value = destination.toLowerCase();
+    const groupId = value.includes("shimla") || value.includes("kasauli") ? "shimla"
+      : value.includes("manali") || value.includes("kasol") || value.includes("kullu") ? "manali"
+      : value.includes("kinnaur") || value.includes("chitkul") ? "kinnaur"
+      : value.includes("spiti") || value.includes("kaza") ? "spiti"
+      : value.includes("dalhousie") || value.includes("chamba") || value.includes("khajjiar") ? "dalhousie-chamba"
+      : value.includes("dharam") || value.includes("bir") || value.includes("palampur") ? "dharamshala"
+      : undefined;
+    const guide = groupId ? regionGuides[groupId] : undefined;
+    const requestedDays = Math.max(1, Number.parseInt(tripDays, 10) || 1);
+    const plans = guide?.dayPlans.slice(0, requestedDays) ?? [];
+    const planText = plans.length
+      ? plans.map((day, index) => `Day ${index + 1} · Base: ${day.base}\n${day.route.join(" → ")}\n${day.total}${day.note ? `\nNote: ${day.note}` : ""}`).join("\n\n")
+      : "Choose a destination from one of the six Himachal regions to see the available route outlines.";
+    const coverageNote = plans.length > 0 && plans.length < requestedDays
+      ? `\n\nThe regional guide currently has ${plans.length} route outline${plans.length === 1 ? "" : "s"}. Plan remaining days around arrival, rest or additional locally verified stops.`
+      : "";
+    setCopiedDraft(false);
+    setEnquirySubmitted(false);
+    setEnquiryMessage("");
+    setSubmissionKey(null);
+    setTripDraft(`Trip enquiry draft\nDestination: ${destination || "Any destination"}\nStarting from: ${startLocation || "Not specified"} (origin travel is not routed by this guide)\nDate: ${travelDate || "Flexible"} · Duration: ${tripDays}\nTravellers: ${travelers} · Type: ${travelerType}\nInterests: ${interests} · Pace: ${pace}${budget ? ` · Budget preference: ${budget}` : ""}\n\nSuggested regional outline:\n${planText}${coverageNote}\n\nThis outline is a planning suggestion, not a live route check or confirmed booking. Verify current road, weather and seasonal access before travel.`);
+  }
+
+  async function copyTripDraft() {
+    if (!tripDraft) return;
+    await navigator.clipboard.writeText(tripDraft);
+    setCopiedDraft(true);
+  }
+
+  async function submitEnquiry() {
+    if (!tripDraft || isEnquirySubmitting || enquirySubmitted) return;
+    if (!destination.trim() || !contactName.trim() || !contactEmail.trim() || !contactConsent) {
+      setEnquiryMessage("Please enter your destination, name and email, and agree to the enquiry notice.");
+      return;
+    }
+
+    const requestKey = submissionKey ?? crypto.randomUUID();
+    if (!submissionKey) setSubmissionKey(requestKey);
+    setIsEnquirySubmitting(true);
+    setEnquiryMessage("");
+
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          idempotencyKey: requestKey,
+          contactName,
+          contactEmail,
+          contactPhone,
+          requestedDestination: destination,
+          travelDate,
+          travellerCount: travelers,
+          startLocation,
+          tripDays: Number.parseInt(tripDays, 10),
+          travellerType: travelerType,
+          interests,
+          travelPace: pace,
+          budgetPreference: budget,
+          itineraryDraft: tripDraft,
+          consent: contactConsent,
+          companyWebsite,
+        }),
+      });
+      const result = await response.json() as { success?: boolean; emailStatus?: string; error?: string };
+
+      if (!response.ok || !result.success) {
+        setEnquiryMessage(result.error ?? "We could not save your enquiry. Please try again.");
+        return;
+      }
+
+      setEnquirySubmitted(true);
+      setEnquiryMessage(result.emailStatus === "sent"
+        ? "Your enquiry is saved and email confirmations have been sent. No booking has been confirmed."
+        : result.emailStatus === "not_configured"
+          ? "Your enquiry is saved. Email notifications are not configured yet."
+          : "Your enquiry is saved, but one or more email notifications could not be sent.");
+    } catch {
+      setEnquiryMessage("We could not reach the enquiry service. Please try again shortly.");
+    } finally {
+      setIsEnquirySubmitting(false);
+    }
+  }
 
   return (
     <main className="min-h-screen bg-[#f7f8f5] text-[#24313a]">
@@ -145,7 +294,7 @@ export default function Home() {
             <span className="rounded-full bg-[#eaf3ee] px-4 py-2 text-xs font-bold text-[#1f6b57]">Himachal Pradesh</span>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <label className="rounded-xl border p-3">
               <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> DESTINATION</span>
               <input value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Where to?" className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
@@ -160,11 +309,78 @@ export default function Home() {
                 <option>1 Traveler</option><option>2 Travelers</option><option>3 Travelers</option><option>4 Travelers</option><option>5+ Travelers</option>
               </select>
             </label>
-            <button onClick={() => alert(`Your travel enquiry: ${destination || "Any destination"}, ${travelDate || "Flexible date"}, ${travelers}. Booking is not confirmed. Please contact our team.`)} className="flex items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-5 py-4 font-bold text-white hover:bg-[#174f40]">
+            <label className="rounded-xl border p-3">
+              <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> STARTING FROM</span>
+              <input value={startLocation} onChange={(e) => setStartLocation(e.target.value)} placeholder="e.g. Chandigarh" className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
+            </label>
+            <label className="rounded-xl border p-3">
+              <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><CalendarDays size={15} /> TRIP LENGTH</span>
+              <select value={tripDays} onChange={(e) => setTripDays(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>1 day</option><option>2 days</option><option>3 days</option><option>4 days</option><option>5 days</option><option>6 days</option><option>7 days</option></select>
+            </label>
+            <label className="rounded-xl border p-3">
+              <span className="text-xs font-bold text-slate-500">INTERESTS</span>
+              <select value={interests} onChange={(e) => setInterests(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>Nature and culture</option><option>Trekking and outdoors</option><option>Heritage and temples</option><option>Food and local life</option></select>
+            </label>
+            <label className="rounded-xl border p-3">
+              <span className="text-xs font-bold text-slate-500">TRAVEL PACE</span>
+              <select value={pace} onChange={(e) => setPace(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>Relaxed</option><option>Balanced</option><option>Fast</option></select>
+            </label>
+            <label className="rounded-xl border p-3">
+              <span className="text-xs font-bold text-slate-500">TRAVELLER TYPE</span>
+              <select value={travelerType} onChange={(e) => setTravelerType(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>Family</option><option>Friends</option><option>Couple</option><option>Solo</option></select>
+            </label>
+            <label className="rounded-xl border p-3">
+              <span className="text-xs font-bold text-slate-500">BUDGET (OPTIONAL)</span>
+              <input value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="Preference only" className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
+            </label>
+            <button onClick={showTripDraft} className="flex min-h-16 items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-5 py-4 font-bold text-white hover:bg-[#174f40]">
               <Search size={19} /> Search Trips
             </button>
           </div>
-          <p className="mt-4 text-xs text-slate-400">Search creates an enquiry only. Your booking will require confirmation from our team.</p>
+          <p className="mt-4 text-xs text-slate-400">Create a suggested outline, then share it as an enquiry. This is not a confirmed booking.</p>
+          {tripDraft && (
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-[#f7f8f5] p-5 sm:p-6" aria-live="polite">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-lg font-extrabold text-[#12304a]">Your trip outline</h3>
+                <button type="button" onClick={copyTripDraft} className="inline-flex items-center gap-2 rounded-lg border border-[#1f6b57]/25 bg-white px-3 py-2 text-sm font-bold text-[#1f6b57] hover:bg-[#eaf3ee]">
+                  <Copy size={15} /> {copiedDraft ? "Copied" : "Copy enquiry draft"}
+                </button>
+              </div>
+              <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-6 text-slate-600">{tripDraft}</pre>
+              <div className="mt-6 border-t border-slate-200 pt-5">
+                <h4 className="font-extrabold text-[#12304a]">Send this as a travel enquiry</h4>
+                <p className="mt-1 text-sm leading-6 text-slate-500">We’ll use your contact details to respond to this trip request.</p>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <label className="rounded-xl border border-slate-200 bg-white p-3">
+                    <span className="text-xs font-bold text-slate-500">YOUR NAME *</span>
+                    <input value={contactName} onChange={(event) => setContactName(event.target.value)} autoComplete="name" maxLength={120} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" required />
+                  </label>
+                  <label className="rounded-xl border border-slate-200 bg-white p-3">
+                    <span className="text-xs font-bold text-slate-500">EMAIL *</span>
+                    <input type="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} autoComplete="email" maxLength={254} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" required />
+                  </label>
+                  <label className="rounded-xl border border-slate-200 bg-white p-3">
+                    <span className="text-xs font-bold text-slate-500">PHONE (OPTIONAL)</span>
+                    <input type="tel" value={contactPhone} onChange={(event) => setContactPhone(event.target.value)} autoComplete="tel" maxLength={32} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
+                  </label>
+                </div>
+                <label className="mt-4 flex items-start gap-3 text-sm leading-6 text-slate-600">
+                  <input type="checkbox" checked={contactConsent} onChange={(event) => setContactConsent(event.target.checked)} className="mt-1 accent-[#1f6b57]" required />
+                  <span>I agree that my contact details and trip request may be used to respond to this enquiry.</span>
+                </label>
+                <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+                  <label htmlFor="company-website">Leave this field empty</label>
+                  <input id="company-website" name="companyWebsite" tabIndex={-1} autoComplete="off" value={companyWebsite} onChange={(event) => setCompanyWebsite(event.target.value)} />
+                </div>
+                <div className="mt-5 flex flex-wrap items-center gap-4">
+                  <button type="button" onClick={submitEnquiry} disabled={isEnquirySubmitting || enquirySubmitted} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#174f40] disabled:cursor-not-allowed disabled:opacity-60">
+                    <Send size={16} /> {isEnquirySubmitting ? "Sending…" : enquirySubmitted ? "Enquiry sent" : "Send enquiry"}
+                  </button>
+                  {enquiryMessage && <p role="status" aria-live="polite" className={`text-sm leading-6 ${enquirySubmitted ? "text-[#1f6b57]" : "text-slate-600"}`}>{enquiryMessage}</p>}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -182,7 +398,7 @@ export default function Home() {
           {destinations.map((place) => (
             <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
               <div className="relative h-56 overflow-hidden">
-                <img src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={place.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                <Image src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={place.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-110" />
                 <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#1f6b57]">{place.tag}</span>
               </div>
               <div className="p-5">
@@ -203,11 +419,22 @@ export default function Home() {
             <p className="mt-3 text-sm leading-6 text-slate-500">From easy valley outings to longer high-mountain journeys, find a route that fits your trip.</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {moreDestinations.map((place) => (
-              <Link key={place.name} href={`/destinations/${place.slug}`} className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
-              <article className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            {moreDestinationCards.map((place) => {
+              const photo = photoCredits[place.photoKey];
+              const imageUrl = place.fromDatabase ? place.imageUrl : photo?.imageUrl;
+              const missingReason = place.fromDatabase ? place.missingReason : photo?.missingReason;
+
+              return (
+              <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <Link href={`/destinations/${place.slug}`} className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
                 <div className="relative h-44 overflow-hidden">
-                  <img src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={`${place.name}, Himachal Pradesh`} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                  {imageUrl ? (
+                    <Image src={imageUrl} alt={`${place.name}, Himachal Pradesh`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-110" />
+                  ) : (
+                    <div className="flex h-full items-center justify-center px-6 text-center text-sm font-semibold text-[#456354]" role="img" aria-label={`Photograph needed: ${place.name}`}>
+                      {missingReason ?? `A verified photograph for ${place.name} is still needed.`}
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071b2d]/45 to-transparent" />
                   <h4 className="absolute bottom-4 left-4 text-xl font-extrabold text-white drop-shadow">{place.name}</h4>
                 </div>
@@ -215,9 +442,10 @@ export default function Home() {
                   <p className="min-h-12 text-sm leading-6 text-slate-600">{place.description}</p>
                   <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500"><span className="font-bold text-[#1f6b57]">Trip idea:</span> {place.tripNote}</p>
                 </div>
-              </article>
               </Link>
-            ))}
+              </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -242,8 +470,8 @@ export default function Home() {
       </section>
 
       <section id="about" className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl">
-          <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1100&q=85" alt="Mountain travel landscape" className="h-[420px] w-full object-cover" />
+        <div className="relative h-[420px] overflow-hidden rounded-3xl">
+          <Image src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1100&q=85" alt="Mountain travel landscape" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           <div className="absolute bottom-5 left-5 rounded-2xl bg-white p-5 shadow-xl">
             <div className="text-2xl font-black text-[#1f6b57]">Your journey</div>
             <div className="text-sm text-slate-500">Our passion, your memories.</div>

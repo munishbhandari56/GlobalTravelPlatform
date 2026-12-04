@@ -15,6 +15,7 @@ export type DestinationAttraction = {
   description: string;
   photoKey: string;
   distance: string;
+  explorationTime?: string;
   note?: string;
 };
 
@@ -50,7 +51,7 @@ export type Destination = {
 
 export const photoCredits = rawPhotoCredits as Record<string, DestinationPhoto>;
 
-export const destinations: Destination[] = [
+const destinationRecords: Destination[] = [
   {
     slug: "kasol",
     name: "Kasol",
@@ -377,5 +378,70 @@ export const destinations: Destination[] = [
     ],
   },
 ];
+
+const attractionExplorationTimes: Record<string, string> = {
+  "Manikaran Sahib": "1.5–2 hours",
+  Chalal: "About 2–2.5 hours including the walk from Kasol",
+  Katagla: "1–2 hours; local walking time varies",
+  Tosh: "2–3 hours in the village, excluding the road journey",
+  Pulga: "1–2 hours in the village, excluding the uphill walk",
+  Kalga: "1–2 hours in the village, excluding the uphill walk",
+  Barshaini: "30–60 minutes for a short stop",
+  Grahan: "A full hiking day; village time is additional",
+  "Mall Road": "1–2 hours",
+  "Christ Church": "30–45 minutes",
+  "Gilbert Trail": "1.5–2 hours for a short out-and-back walk",
+  "Sunset Point": "30–45 minutes",
+  "Monkey Point": "About 1.5–2.5 hours including the uphill approach and access checks",
+  "Lover’s Lane": "45–60 minutes for a relaxed walk",
+  "Gurkha Fort": "1–2 hours on site; allow separate travel time",
+  Dharampur: "1–2 hours for a short visit",
+  "Naggar Castle": "1–1.5 hours",
+  "Jana Waterfall": "1.5–2.5 hours including the local approach walk",
+  Raison: "1–2 hours for a relaxed riverside stop",
+  Kais: "1–2 hours for a village visit",
+  "Bijli Mahadev": "About 3–5 hours including the uphill walk",
+  "Vaishno Devi Temple": "45–90 minutes",
+  "Raghunath Temple": "30–60 minutes",
+  "Sultanpur Palace": "30–60 minutes; access may require permission",
+  "Key Monastery": "1–2 hours",
+  Kibber: "1–2 hours for a village visit",
+  "Chicham Bridge": "30–45 minutes at safe public viewpoints",
+  Langza: "1–2 hours",
+  Hikkim: "45–90 minutes; post-office access depends on opening",
+  Komic: "1–2 hours",
+  Dhankar: "1–2 hours for the monastery; the lake hike needs several additional hours",
+  Kalpa: "2–4 hours for village walks and viewpoints",
+  Roghi: "1–2 hours for a village walk",
+  Sangla: "2–3 hours for village and valley stops",
+  Chitkul: "2–4 hours for the village and riverside area",
+  "Kamru Fort": "1–2 hours including the uphill walk",
+  Batseri: "1–2 hours for a village stop",
+  Rakchham: "1–2 hours for a village and riverside stop",
+  "Baspa River": "30–60 minutes at a safe public riverside area",
+  "Bering Nag Temple": "30–60 minutes",
+  Billing: "2–3 hours including the local transfer and launch-area visit",
+  "Bir Landing Site": "30–60 minutes; allow more time if waiting for a flight landing",
+  "Sherab Ling Monastery": "1.5–2.5 hours",
+  "Chokling Monastery": "30–60 minutes",
+  "Baijnath Temple": "1–2 hours",
+  "Palpung Sherabling": "1.5–2.5 hours",
+  "Tibetan Colony": "1.5–2.5 hours for a slow neighbourhood walk",
+  "Laxmi Narayan Temple": "1–2 hours",
+  "Bhuri Singh Museum": "1–2 hours; confirm opening days",
+  "Rang Mahal": "45–90 minutes; interior access may vary",
+  Chaugan: "30–60 minutes",
+  Khajjiar: "2–3 hours",
+  Kalatop: "2–4 hours for a short forest visit and walk",
+  "Chamera Lake": "2–3 hours; activity availability is seasonal",
+};
+
+export const destinations: Destination[] = destinationRecords.map((destination) => ({
+  ...destination,
+  attractions: destination.attractions.map((attraction) => ({
+    ...attraction,
+    explorationTime: attractionExplorationTimes[attraction.name],
+  })),
+}));
 
 export const getDestinationBySlug = (slug: string) => destinations.find((destination) => destination.slug === slug);

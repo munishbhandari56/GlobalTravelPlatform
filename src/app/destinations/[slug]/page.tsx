@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3, MapPin, Mountain, Route } from "lucide-react";
 import { destinations, getDestinationBySlug, photoCredits, type DestinationPhoto } from "@/data/destinations";
+import { getDestinationGroupForSlug } from "@/data/destination-groups";
+import { regionGuides } from "@/data/region-guides";
+import { getDestinationContentFromSupabase } from "@/lib/destination-content";
+import { isSupabaseConfigured } from "@/lib/supabase/server";
 
 type RouteParams = { params: Promise<{ slug: string }> };
 
@@ -21,31 +27,12 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   };
 }
 
-function getPhoto(photoKey: string): DestinationPhoto | undefined {
-  return photoCredits[photoKey];
+function getPhoto(photoKey: string, photoOverrides: Record<string, DestinationPhoto>): DestinationPhoto | undefined {
+  return photoOverrides[photoKey] ?? photoCredits[photoKey];
 }
 
-function PhotoCredit({ photo }: { photo: DestinationPhoto }) {
-  if (!photo.sourcePage) return null;
-
-  const photographer = (photo.photographer ?? "Wikimedia Commons contributor")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  return (
-    <p className="mt-2 text-[11px] leading-4 text-slate-500">
-      Photo: {photographer || "Wikimedia Commons contributor"}
-      {photo.license ? ` · ${photo.license}` : ""} ·{" "}
-      <a href={photo.sourcePage} target="_blank" rel="noreferrer" className="font-semibold text-[#1f6b57] underline underline-offset-2">
-        Source and license
-      </a>
-    </p>
-  );
-}
-
-function PhotoFrame({ photoKey, alt, priority = false, className = "" }: { photoKey: string; alt: string; priority?: boolean; className?: string }) {
-  const photo = getPhoto(photoKey);
+function PhotoFrame({ photoKey, alt, photoOverrides, priority = false, className = "" }: { photoKey?: string; alt: string; photoOverrides: Record<string, DestinationPhoto>; priority?: boolean; className?: string }) {
+  const photo = photoKey ? getPhoto(photoKey, photoOverrides) : undefined;
 
   return (
     <div className={`relative overflow-hidden bg-[#e8eee9] ${className}`}>
@@ -70,11 +57,26 @@ function PhotoFrame({ photoKey, alt, priority = false, className = "" }: { photo
 
 export default async function DestinationPage({ params }: RouteParams) {
   const { slug } = await params;
-  const destination = getDestinationBySlug(slug);
+  return (
+    <Suspense fallback={<main className="flex min-h-screen items-center justify-center bg-[#f7f8f5] px-5 text-sm font-semibold text-[#456354]">Loading destination guide…</main>}>
+      <DestinationPageContent slug={slug} />
+    </Suspense>
+  );
+}
 
-  if (!destination) notFound();
+async function DestinationPageContent({ slug }: { slug: string }) {
+  const fallbackDestination = getDestinationBySlug(slug);
 
-  const heroPhoto = getPhoto(destination.heroPhotoKey);
+  if (!fallbackDestination) notFound();
+
+  if (isSupabaseConfigured()) await connection();
+  const databaseContent = await getDestinationContentFromSupabase(slug);
+  const destination = databaseContent?.destination ?? fallbackDestination;
+
+  const staticRegionGroup = getDestinationGroupForSlug(slug);
+  const regionGroup = databaseContent?.regionGroup ?? staticRegionGroup;
+  const regionGuide = databaseContent?.regionGuide ?? (staticRegionGroup ? regionGuides[staticRegionGroup.id] : undefined);
+  const photoOverrides = databaseContent?.photoOverrides ?? {};
 
   return (
     <main className="min-h-screen bg-[#f7f8f5] text-[#24313a]">
@@ -98,7 +100,7 @@ export default async function DestinationPage({ params }: RouteParams) {
         </div>
 
         <div className="grid overflow-hidden rounded-3xl bg-[#12304a] shadow-xl lg:grid-cols-[1.2fr_0.8fr]">
-          <PhotoFrame photoKey={destination.heroPhotoKey} alt={`${destination.name}, Himachal Pradesh`} priority className="min-h-[300px] sm:min-h-[420px] lg:min-h-[520px]" />
+          <PhotoFrame photoKey={destination.heroPhotoKey} alt={`${destination.name}, Himachal Pradesh`} photoOverrides={photoOverrides} priority className="min-h-[300px] sm:min-h-[420px] lg:min-h-[520px]" />
           <div className="flex flex-col justify-center p-7 text-white sm:p-10 lg:p-12">
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f3bd60]">Himachal Pradesh · Destination guide</p>
             <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{destination.name}</h1>
@@ -110,7 +112,6 @@ export default async function DestinationPage({ params }: RouteParams) {
                 <p className="mt-1 text-sm leading-6 text-white/75">{destination.bestTime}</p>
               </div>
             </div>
-            {heroPhoto && <PhotoCredit photo={heroPhoto} />}
           </div>
         </div>
       </section>
@@ -124,24 +125,97 @@ export default async function DestinationPage({ params }: RouteParams) {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {destination.attractions.map((attraction) => {
-            const photo = getPhoto(attraction.photoKey);
             return (
               <article key={attraction.name} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <PhotoFrame photoKey={attraction.photoKey} alt={`${attraction.name} near ${destination.name}`} className="h-52" />
+                <PhotoFrame photoKey={attraction.photoKey} alt={`${attraction.name} near ${destination.name}`} photoOverrides={photoOverrides} className="h-52" />
                 <div className="p-5">
                   <h3 className="text-lg font-extrabold text-[#12304a]">{attraction.name}</h3>
                   <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{attraction.description}</p>
+                  {attraction.explorationTime && <p className="mt-3 flex items-start gap-2 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><Clock3 size={14} className="mt-0.5 shrink-0" /><span><strong>Explore:</strong> {attraction.explorationTime} (estimate; travel time is separate)</span></p>}
                   <p className="mt-4 flex items-start gap-2 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500">
                     <MapPin size={15} className="mt-0.5 shrink-0 text-[#1f6b57]" />
                     <span><strong className="text-[#24313a]">From base:</strong> {attraction.distance}{attraction.note ? ` ${attraction.note}` : ""}</span>
                   </p>
-                  {photo?.imageUrl && <PhotoCredit photo={photo} />}
                 </div>
               </article>
             );
           })}
         </div>
       </section>
+
+      {regionGroup && (
+        <section className="bg-[#eef3ee] py-14">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b57]">Explore the region</p>
+            <h2 className="mt-3 text-2xl font-black text-[#12304a] sm:text-3xl">More places in {regionGroup.title}</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">Explore time is a rough stop-length estimate, separate from travel time. Road and trail access varies by weather and season.</p>
+            <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {regionGroup.locations.map((location) => (
+                <article key={location.name} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5">
+                  <PhotoFrame photoKey={location.photoKey} alt={`${location.name}, Himachal Pradesh`} photoOverrides={photoOverrides} className="h-40" />
+                  <div className="p-4 sm:p-5">
+                    <h3 className="text-lg font-extrabold text-[#12304a]">{location.name}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{location.description}</p>
+                    <p className="mt-3 text-sm leading-6 text-slate-600">{location.experience}</p>
+                    <p className="mt-3 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><span className="font-bold">Explore:</span> about {location.explorationTime} (estimate)</p>
+                    <ul className="mt-3 flex flex-wrap gap-2" aria-label={`Activities at ${location.name}`}>
+                      {location.activities.map((activity) => (
+                        <li key={activity} className="rounded-full border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600">{activity}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+            {regionGuide && (
+              <div className="mt-12 space-y-8">
+                <section className="rounded-3xl bg-white p-6 shadow-sm sm:p-8">
+                  <div className="flex flex-wrap items-start justify-between gap-5">
+                    <div className="max-w-3xl">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#1f6b57]">Plan at a practical pace</p>
+                      <h3 className="mt-2 text-2xl font-black text-[#12304a]">Recommended trip duration</h3>
+                      <p className="mt-3 leading-7 text-slate-600">{regionGuide.duration}</p>
+                    </div>
+                    <div className="rounded-2xl bg-[#12304a] p-5 text-white sm:max-w-sm">
+                      <h4 className="font-extrabold">Local stay and experiences</h4>
+                      <p className="mt-2 text-sm leading-6 text-white/75">{regionGuide.stay}</p>
+                      <ul className="mt-3 flex flex-wrap gap-2">{regionGuide.experiences.map((item) => <li key={item} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/85">{item}</li>)}</ul>
+                    </div>
+                  </div>
+                  <h4 className="mt-8 font-extrabold text-[#12304a]">Approximate route distances</h4>
+                  <p className="mt-1 text-sm leading-6 text-slate-500">{regionGuide.routeNote} Actual travel time depends on weather, traffic, road work and stops.</p>
+                  <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+                    <table className="w-full min-w-[580px] text-left text-sm">
+                      <thead className="bg-[#f3f7f3] text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3">From</th><th className="px-4 py-3">To</th><th className="px-4 py-3">Distance</th><th className="px-4 py-3">Travel time</th></tr></thead>
+                      <tbody>{regionGuide.routes.map((route) => <tr key={`${route.from}-${route.to}`} className="border-t border-slate-100"><td className="px-4 py-3 font-semibold">{route.from}</td><td className="px-4 py-3">{route.to}</td><td className="px-4 py-3">{route.distance}</td><td className="px-4 py-3 text-slate-500">{route.time}</td></tr>)}</tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section>
+                  <h3 className="text-2xl font-black text-[#12304a]">Suggested day plans by base</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-500">Exploration estimates exclude uncertain mountain-road travel. Treat these as flexible outlines and leave daylight and meal breaks.</p>
+                  <div className="mt-5 grid gap-5 xl:grid-cols-2">
+                    {regionGuide.dayPlans.map((plan) => <article key={`${plan.base}-${plan.route[0]}`} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#1f6b57]">Starting base · {plan.base}</p>
+                      <ol className="mt-4 space-y-2">{plan.route.map((stop, index) => <li key={stop} className="flex gap-3 text-sm"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e6f0e9] text-xs font-bold text-[#1f6b57]">{index + 1}</span><span className="pt-1 font-semibold text-[#24313a]">{stop}</span></li>)}</ol>
+                      <dl className="mt-5 space-y-3 border-t border-slate-100 pt-4 text-sm leading-6"><div><dt className="font-bold text-[#12304a]">Travel</dt><dd className="text-slate-600">{plan.travel}</dd></div><div><dt className="font-bold text-[#12304a]">Time exploring</dt><dd className="text-slate-600">{plan.explore}</dd></div><div><dt className="font-bold text-[#12304a]">Estimated day</dt><dd className="text-slate-600">{plan.total}; overnight: {plan.overnight}.</dd></div></dl>
+                      {plan.note && <p className="mt-4 rounded-xl border border-[#edd6a9] bg-[#fff8e9] p-3 text-sm leading-6 text-[#65502d]">{plan.note}</p>}
+                    </article>)}
+                  </div>
+                </section>
+
+                <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
+                  <h3 className="font-extrabold text-[#12304a]">Weather, road and personal safety</h3>
+                  <ul className="mt-3 grid gap-2 text-sm leading-6 text-slate-700 sm:grid-cols-2">{regionGuide.safety.map((tip) => <li key={tip}>• {tip}</li>)}</ul>
+                  <p className="mt-4 text-xs leading-5 text-slate-500">General guidance only. Check current local and official advisories before travel; use registered guides/operators for adventure activities.</p>
+                </aside>
+                <p className="text-xs text-slate-500">Regional route guidance: <a className="font-bold text-[#1f6b57] underline underline-offset-2" href={regionGuide.source.url} target="_blank" rel="noreferrer">{regionGuide.source.label}</a></p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
