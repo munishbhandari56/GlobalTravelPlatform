@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, Clock3, MapPin, Mountain, Route } from "lucide-react";
-import { destinations, getDestinationBySlug, photoCredits, type DestinationPhoto } from "@/data/destinations";
+import { ArrowLeft, ArrowRight, CalendarDays, Clock3, MapPin, Route } from "lucide-react";
+import { destinations, getDestinationBySlug } from "@/data/destinations";
 import { getDestinationGroupForSlug } from "@/data/destination-groups";
 import { regionGuides } from "@/data/region-guides";
 import { getDestinationContentFromSupabase } from "@/lib/destination-content";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
+import { getPrimaryDestinationBySlug, getPrimaryGroupSlug, primaryDestinationSlugs } from "@/data/primary-destinations";
+import { getAttractionHref, groupSlugForRoute } from "@/lib/attraction-navigation";
+import { getPhoto, PhotoFrame } from "@/components/photo-frame";
+import { PhotoCreditsDisclosure } from "@/components/photo-credits-disclosure";
 
 type RouteParams = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return destinations.map(({ slug }) => ({ slug }));
+  return [...destinations.map(({ slug }) => ({ slug })), ...primaryDestinationSlugs.map((slug) => ({ slug }))];
 }
 
 export async function generateMetadata({ params }: RouteParams): Promise<Metadata> {
   const { slug } = await params;
-  const destination = getDestinationBySlug(slug);
+  const destination = getDestinationBySlug(slug) ?? getPrimaryDestinationBySlug(slug);
 
   return {
     title: destination ? `${destination.name} | Himalayan Trails` : "Destination | Himalayan Trails",
@@ -27,45 +30,18 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   };
 }
 
-function getPhoto(photoKey: string, photoOverrides: Record<string, DestinationPhoto>): DestinationPhoto | undefined {
-  return photoOverrides[photoKey] ?? photoCredits[photoKey];
-}
-
-function PhotoFrame({ photoKey, alt, photoOverrides, priority = false, className = "" }: { photoKey?: string; alt: string; photoOverrides: Record<string, DestinationPhoto>; priority?: boolean; className?: string }) {
-  const photo = photoKey ? getPhoto(photoKey, photoOverrides) : undefined;
-
-  return (
-    <div className={`relative overflow-hidden bg-[#e8eee9] ${className}`}>
-      {photo?.imageUrl ? (
-        <Image
-          src={photo.imageUrl}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 1100px"
-          className="object-cover"
-        />
-      ) : (
-        <div className="flex h-full min-h-48 flex-col items-center justify-center gap-3 px-6 text-center text-[#456354]" role="img" aria-label={`Photograph needed: ${alt}`}>
-          <Mountain size={28} aria-hidden="true" />
-          <span className="max-w-sm text-sm font-semibold">{photo?.missingReason ?? `A verified photograph for ${alt} is still needed.`}</span>
-        </div>
-      )}
-    </div>
-  );
-}
-
-export default async function DestinationPage({ params }: RouteParams) {
-  const { slug } = await params;
+export default function DestinationPage({ params }: RouteParams) {
   return (
     <Suspense fallback={<main className="flex min-h-screen items-center justify-center bg-[#f7f8f5] px-5 text-sm font-semibold text-[#456354]">Loading destination guide…</main>}>
-      <DestinationPageContent slug={slug} />
+      <DestinationPageContent params={params} />
     </Suspense>
   );
 }
 
-async function DestinationPageContent({ slug }: { slug: string }) {
-  const fallbackDestination = getDestinationBySlug(slug);
+async function DestinationPageContent({ params }: RouteParams) {
+  const { slug } = await params;
+  const primaryDestination = getPrimaryDestinationBySlug(slug);
+  const fallbackDestination = getDestinationBySlug(slug) ?? primaryDestination;
 
   if (!fallbackDestination) notFound();
 
@@ -73,9 +49,10 @@ async function DestinationPageContent({ slug }: { slug: string }) {
   const databaseContent = await getDestinationContentFromSupabase(slug);
   const destination = databaseContent?.destination ?? fallbackDestination;
 
-  const staticRegionGroup = getDestinationGroupForSlug(slug);
+  const staticRegionGroup = primaryDestination ? undefined : getDestinationGroupForSlug(slug);
   const regionGroup = databaseContent?.regionGroup ?? staticRegionGroup;
-  const regionGuide = databaseContent?.regionGuide ?? (staticRegionGroup ? regionGuides[staticRegionGroup.id] : undefined);
+  const primaryGroupSlug = getPrimaryGroupSlug(slug);
+  const regionGuide = databaseContent?.regionGuide ?? (staticRegionGroup ? regionGuides[staticRegionGroup.id] : primaryGroupSlug ? regionGuides[primaryGroupSlug] : undefined);
   const photoOverrides = databaseContent?.photoOverrides ?? {};
 
   return (
@@ -100,7 +77,7 @@ async function DestinationPageContent({ slug }: { slug: string }) {
         </div>
 
         <div className="grid overflow-hidden rounded-3xl bg-[#12304a] shadow-xl lg:grid-cols-[1.2fr_0.8fr]">
-          <PhotoFrame photoKey={destination.heroPhotoKey} alt={`${destination.name}, Himachal Pradesh`} photoOverrides={photoOverrides} priority className="min-h-[300px] sm:min-h-[420px] lg:min-h-[520px]" />
+          <PhotoFrame photoKey={destination.heroPhotoKey} imageUrlOverride={destination.heroImageUrl} alt={`${destination.name}, Himachal Pradesh`} photoOverrides={photoOverrides} priority className="min-h-[300px] sm:min-h-[420px] lg:min-h-[520px]" />
           <div className="flex flex-col justify-center p-7 text-white sm:p-10 lg:p-12">
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f3bd60]">Himachal Pradesh · Destination guide</p>
             <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{destination.name}</h1>
@@ -125,18 +102,28 @@ async function DestinationPageContent({ slug }: { slug: string }) {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {destination.attractions.map((attraction) => {
+            const photo = getPhoto(attraction.photoKey, photoOverrides);
+            const href = getAttractionHref(slug, attraction.name);
+            const imageAlt = `${attraction.name} near ${destination.name}`;
+
             return (
               <article key={attraction.name} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <PhotoFrame photoKey={attraction.photoKey} alt={`${attraction.name} near ${destination.name}`} photoOverrides={photoOverrides} className="h-52" />
-                <div className="p-5">
-                  <h3 className="text-lg font-extrabold text-[#12304a]">{attraction.name}</h3>
-                  <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{attraction.description}</p>
-                  {attraction.explorationTime && <p className="mt-3 flex items-start gap-2 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><Clock3 size={14} className="mt-0.5 shrink-0" /><span><strong>Explore:</strong> {attraction.explorationTime} (estimate; travel time is separate)</span></p>}
-                  <p className="mt-4 flex items-start gap-2 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500">
-                    <MapPin size={15} className="mt-0.5 shrink-0 text-[#1f6b57]" />
-                    <span><strong className="text-[#24313a]">From base:</strong> {attraction.distance}{attraction.note ? ` ${attraction.note}` : ""}</span>
-                  </p>
-                </div>
+                <Link href={href} aria-label={`Explore ${attraction.name}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+                  <PhotoFrame photoKey={attraction.photoKey} alt={imageAlt} photoOverrides={photoOverrides} showCredits={false} className="h-52" />
+                </Link>
+                <PhotoCreditsDisclosure photo={photo} destinationName={imageAlt} imageAvailable={Boolean(photo?.imageUrl)} className="px-4 py-1" />
+                <Link href={href} aria-label={`View ${attraction.name} details`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+                  <div className="p-5">
+                    <h3 className="text-lg font-extrabold text-[#12304a]">{attraction.name}</h3>
+                    <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{attraction.description}</p>
+                    {attraction.explorationTime && <p className="mt-3 flex items-start gap-2 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><Clock3 size={14} className="mt-0.5 shrink-0" /><span><strong>Explore:</strong> {attraction.explorationTime} (estimate; travel time is separate)</span></p>}
+                    <p className="mt-4 flex items-start gap-2 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500">
+                      <MapPin size={15} className="mt-0.5 shrink-0 text-[#1f6b57]" />
+                      <span><strong className="text-[#24313a]">From base:</strong> {attraction.distance}{attraction.note ? ` ${attraction.note}` : ""}</span>
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#1f6b57]">View place <ArrowRight size={15} /></span>
+                  </div>
+                </Link>
               </article>
             );
           })}
@@ -150,22 +137,33 @@ async function DestinationPageContent({ slug }: { slug: string }) {
             <h2 className="mt-3 text-2xl font-black text-[#12304a] sm:text-3xl">More places in {regionGroup.title}</h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">Explore time is a rough stop-length estimate, separate from travel time. Road and trail access varies by weather and season.</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {regionGroup.locations.map((location) => (
-                <article key={location.name} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5">
-                  <PhotoFrame photoKey={location.photoKey} alt={`${location.name}, Himachal Pradesh`} photoOverrides={photoOverrides} className="h-40" />
-                  <div className="p-4 sm:p-5">
-                    <h3 className="text-lg font-extrabold text-[#12304a]">{location.name}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{location.description}</p>
-                    <p className="mt-3 text-sm leading-6 text-slate-600">{location.experience}</p>
-                    <p className="mt-3 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><span className="font-bold">Explore:</span> about {location.explorationTime} (estimate)</p>
-                    <ul className="mt-3 flex flex-wrap gap-2" aria-label={`Activities at ${location.name}`}>
-                      {location.activities.map((activity) => (
-                        <li key={activity} className="rounded-full border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600">{activity}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
+              {regionGroup.locations.map((location) => {
+                const photo = getPhoto(location.photoKey, photoOverrides);
+                const href = getAttractionHref(groupSlugForRoute(regionGroup.id), location.name);
+                const imageAlt = `${location.name}, Himachal Pradesh`;
+
+                return (
+                  <article key={location.name} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5">
+                    <Link href={href} aria-label={`Explore ${location.name}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+                      <PhotoFrame photoKey={location.photoKey} alt={imageAlt} photoOverrides={photoOverrides} showCredits={false} className="h-40" />
+                    </Link>
+                    <PhotoCreditsDisclosure photo={photo} destinationName={imageAlt} imageAvailable={Boolean(photo?.imageUrl)} className="px-4 py-1" />
+                    <Link href={href} aria-label={`View ${location.name} details`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+                      <div className="p-4 sm:p-5">
+                        <h3 className="text-lg font-extrabold text-[#12304a]">{location.name}</h3>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">{location.description}</p>
+                        <p className="mt-3 text-sm leading-6 text-slate-600">{location.experience}</p>
+                        <p className="mt-3 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><span className="font-bold">Explore:</span> about {location.explorationTime} (estimate)</p>
+                        <ul className="mt-3 flex flex-wrap gap-2" aria-label={`Activities at ${location.name}`}>
+                          {location.activities.map((activity) => (
+                            <li key={activity} className="rounded-full border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600">{activity}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </Link>
+                  </article>
+                );
+              })}
             </div>
             {regionGuide && (
               <div className="mt-12 space-y-8">

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { photoCredits } from "@/data/destinations";
+import { PhotoCreditsDisclosure } from "@/components/photo-credits-disclosure";
 import { regionGuides } from "@/data/region-guides";
 import {
   Search,
@@ -25,10 +26,10 @@ import {
 } from "lucide-react";
 
 const destinations = [
-  { name: "Shimla", region: "Himachal Pradesh", image: "photo-1597074866923-dc0589150358", tag: "Hill Station", description: "Colonial charm, pine-scented walks and mountain views from the Queen of Hills.", dayTrip: "Pair with Kufri for an easy day out." },
-  { name: "Manali", region: "Himachal Pradesh", image: "photo-1626621341517-bbf3d9990a23", tag: "Popular", description: "A lively mountain escape with riverside cafés, forest trails and alpine scenery.", dayTrip: "Solang Valley makes a popular day trip." },
-  { name: "Dharamshala", region: "Himachal Pradesh", image: "photo-1655469795982-40b85d7faf92", tag: "Culture & Nature", description: "Find Tibetan culture, cedar forests and far-reaching views of the Dhauladhar range.", dayTrip: "McLeod Ganj is a nearby half-day visit." },
-  { name: "Dalhousie", region: "Himachal Pradesh", image: "photo-1500530855697-b586d89ba3ee", tag: "Scenic Escape", description: "A peaceful hill town of old-world streets, meadows and grand Himalayan panoramas.", dayTrip: "Khajjiar is a classic day trip nearby." },
+  { slug: "shimla", name: "Shimla", region: "Himachal Pradesh", image: "photo-1597074866923-dc0589150358", tag: "Hill Station", description: "Colonial charm, pine-scented walks and mountain views from the Queen of Hills.", dayTrip: "Pair with Kufri for an easy day out." },
+  { slug: "manali", name: "Manali", region: "Himachal Pradesh", image: "photo-1626621341517-bbf3d9990a23", tag: "Popular", description: "A lively mountain escape with riverside cafés, forest trails and alpine scenery.", dayTrip: "Solang Valley makes a popular day trip." },
+  { slug: "dharamshala", name: "Dharamshala", region: "Himachal Pradesh", image: "photo-1655469795982-40b85d7faf92", tag: "Culture & Nature", description: "Find Tibetan culture, cedar forests and far-reaching views of the Dhauladhar range.", dayTrip: "McLeod Ganj is a nearby half-day visit." },
+  { slug: "dalhousie", name: "Dalhousie", region: "Himachal Pradesh", image: "photo-1500530855697-b586d89ba3ee", tag: "Scenic Escape", description: "A peaceful hill town of old-world streets, meadows and grand Himalayan panoramas.", dayTrip: "Khajjiar is a classic day trip nearby." },
 ];
 
 const moreDestinations = [
@@ -82,6 +83,12 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
+    const requestedDestination = new URLSearchParams(window.location.search).get("destination");
+    const prefillTimeout = requestedDestination
+      ? window.setTimeout(() => {
+          if (active) setDestination(requestedDestination);
+        }, 0)
+      : undefined;
 
     fetch("/api/destinations", { cache: "no-store" })
       .then(async (response) => {
@@ -99,7 +106,7 @@ export default function Home() {
             description: destination.description || place.description,
             tripNote: destination.experience || place.tripNote,
             photoKey: destination.photoKey ?? place.photoKey,
-            imageUrl: destination.imageUrl,
+            imageUrl: destination.imageUrl ?? photoCredits[place.photoKey]?.imageUrl ?? place.imageUrl,
             missingReason: destination.missingReason,
             fromDatabase: true,
           };
@@ -111,6 +118,7 @@ export default function Home() {
 
     return () => {
       active = false;
+      if (prefillTimeout !== undefined) window.clearTimeout(prefillTimeout);
     };
   }, []);
 
@@ -397,17 +405,22 @@ export default function Home() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((place) => (
             <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
-              <div className="relative h-56 overflow-hidden">
-                <Image src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={place.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-110" />
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#1f6b57]">{place.tag}</span>
-              </div>
-              <div className="p-5">
-                <h3 className="text-xl font-extrabold text-[#12304a]">{place.name}</h3>
-                <p className="mt-2 flex items-center gap-1 text-sm text-slate-500"><MapPin size={14} /> {place.region}</p>
-                <p className="mt-3 min-h-12 text-sm leading-6 text-slate-600">{place.description}</p>
-                <p className="mt-3 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><span className="font-bold">Nearby:</span> {place.dayTrip}</p>
-                <a href="#search" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1f6b57]">Explore destination <ArrowRight size={16} /></a>
-              </div>
+              <Link href={`/destinations/${place.slug}`} aria-label={`Explore ${place.name} destination guide`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+                <div className="relative h-56 overflow-hidden">
+                  <Image src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={place.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-110" />
+                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#1f6b57]">{place.tag}</span>
+                </div>
+              </Link>
+              <PhotoCreditsDisclosure destinationName={place.name} imageAvailable className="px-4 py-1" />
+              <Link href={`/destinations/${place.slug}`} aria-label={`View ${place.name} destination details`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+                <div className="p-5">
+                  <h3 className="text-xl font-extrabold text-[#12304a]">{place.name}</h3>
+                  <p className="mt-2 flex items-center gap-1 text-sm text-slate-500"><MapPin size={14} /> {place.region}</p>
+                  <p className="mt-3 min-h-12 text-sm leading-6 text-slate-600">{place.description}</p>
+                  <p className="mt-3 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><span className="font-bold">Nearby:</span> {place.dayTrip}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1f6b57]">Explore destination <ArrowRight size={16} /></span>
+                </div>
+              </Link>
             </article>
           ))}
         </div>
@@ -423,6 +436,7 @@ export default function Home() {
               const photo = photoCredits[place.photoKey];
               const imageUrl = place.fromDatabase ? place.imageUrl : photo?.imageUrl;
               const missingReason = place.fromDatabase ? place.missingReason : photo?.missingReason;
+              const displayPhoto = photo ? { ...photo, imageUrl: imageUrl ?? photo.imageUrl } : undefined;
 
               return (
               <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -443,6 +457,7 @@ export default function Home() {
                   <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500"><span className="font-bold text-[#1f6b57]">Trip idea:</span> {place.tripNote}</p>
                 </div>
               </Link>
+              <PhotoCreditsDisclosure photo={displayPhoto} destinationName={place.name} imageAvailable={Boolean(imageUrl)} className="px-4 pb-2" />
               </article>
               );
             })}

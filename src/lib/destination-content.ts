@@ -1,6 +1,6 @@
 import "server-only";
 import { destinationGroups, type DestinationGroup } from "@/data/destination-groups";
-import { getDestinationBySlug, type Destination, type DestinationPhoto } from "@/data/destinations";
+import { getDestinationBySlug, photoCredits, type Destination, type DestinationPhoto } from "@/data/destinations";
 import type { RegionGuide } from "@/data/region-guides";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -25,9 +25,33 @@ function logSupabaseReadError(context: string, message: string) {
   console.error(`[destination-data] Supabase ${context} query failed: ${message}`);
 }
 
+function slugifyDestinationName(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function getBundledDestinationCards(): PublishedDestinationCard[] {
+  return destinationGroups.flatMap((group) => group.locations.map((location) => {
+    const photo = location.photoKey ? photoCredits[location.photoKey] : undefined;
+    return {
+      slug: slugifyDestinationName(location.name),
+      name: location.name,
+      description: location.description,
+      experience: location.experience,
+      photoKey: location.photoKey ?? null,
+      imageUrl: photo?.imageUrl ?? null,
+      missingReason: photo?.missingReason ?? null,
+    };
+  }));
+}
+
 export async function getPublishedDestinationCards(): Promise<PublishedDestinationCard[] | null> {
   const supabase = createSupabaseServerClient();
-  if (!supabase) return null;
+  if (!supabase) return getBundledDestinationCards();
 
   const { data: rows, error } = await supabase
     .from("destinations")
@@ -60,8 +84,8 @@ export async function getPublishedDestinationCards(): Promise<PublishedDestinati
       description: row.description,
       experience: row.experience,
       photoKey: row.photo_key,
-      imageUrl: photo?.image_url ?? null,
-      missingReason: photo?.missing_reason ?? null,
+      imageUrl: photo?.image_url ?? (row.photo_key ? photoCredits[row.photo_key]?.imageUrl ?? null : null),
+      missingReason: photo?.missing_reason ?? (row.photo_key ? photoCredits[row.photo_key]?.missingReason ?? null : null),
     };
   });
 }

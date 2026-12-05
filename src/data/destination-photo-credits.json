@@ -4,9 +4,10 @@
     "commonsTitle": "File:Kasol1.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kasol1.jpg",
     "license": "Public domain",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kasol1.jpg?width=960",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kasol1.jpg?width=960"
+    "credit": "No attribution is required for this public-domain work; source details retained here as a courtesy.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Kasol1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kasol1.jpg?width=960",
+    "photographer": "Yhaindia"
   },
   "kasol/manikaran-sahib.jpg": {
     "destination": "Manikaran Sahib",
@@ -14,10 +15,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Manikaran_Sahib,_Himachal_Pradesh.jpg",
     "photographer": "Harminder singh saini",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Harminder singh saini; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Manikaran_Sahib%2C_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Manikaran Sahib is still needed."
+    "imageUrl": "/images/destinations/kasol/manikaran-sahib.webp"
   },
   "kasol/chalal.jpg": {
     "destination": "Chalal",
@@ -25,10 +25,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chalal.jpg",
     "photographer": "Stalinjeet Brar",
     "license": "CC BY 3.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Stalinjeet Brar; CC BY 3.0 (https://creativecommons.org/licenses/by/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Chalal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chalal is still needed."
+    "imageUrl": "/images/destinations/kasol/chalal.webp"
   },
   "kasol/katagla.jpg": {
     "destination": "Katagla",
@@ -36,20 +35,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Katagla_Bridge,_a_wooden_bridge_in_Katagla,_Himachal_Pradesh_08.jpg",
     "photographer": "Pinakpani",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Katagla%20Bridge,%20a%20wooden%20bridge%20in%20Katagla,%20Himachal%20Pradesh%2008.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Katagla is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Katagla_Bridge%2C_a_wooden_bridge_in_Katagla%2C_Himachal_Pradesh_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kasol/katagla.webp",
+    "credit": "Pinakpani; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "kasol/tosh.jpg": {
     "destination": "Tosh",
-    "commonsTitle": "File:Tosh Close Parbati Himachal Nov21 D72 21311.jpg",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tosh_Close_Parbati_Himachal_Nov21_D72_21311.jpg",
-    "photographer": "Timothy A. Gonsalves",
+    "commonsTitle": "File:Tosh, Himachal Pradesh.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tosh,_Himachal_Pradesh.jpg",
+    "photographer": "Nikhil.m.sharma",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
-    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Tosh_Close_Parbati_Himachal_Nov21_D72_21311.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Tosh is still needed."
+    "credit": "Nikhil.m.sharma; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Tosh%2C_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kasol/tosh.webp"
   },
   "kasol/pulga.jpg": {
     "destination": "Pulga",
@@ -57,32 +55,29 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:A_view_of_Pulga_and_Kalga_from_Barsheni_in_Parvati_Valley_of_Kullu_District.png",
     "photographer": "Forestbreather",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Forestbreather; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/A_view_of_Pulga_and_Kalga_from_Barsheni_in_Parvati_Valley_of_Kullu_District.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Pulga is still needed."
+    "imageUrl": "/images/destinations/kasol/pulga.webp"
   },
   "kasol/kalga.jpg": {
     "destination": "Kalga",
-    "commonsTitle": "File:A view of Pulga and Kalga from Barsheni in Parvati Valley of Kullu District.png",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:A_view_of_Pulga_and_Kalga_from_Barsheni_in_Parvati_Valley_of_Kullu_District.png",
-    "photographer": "Forestbreather",
+    "commonsTitle": "File:Kalga.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Kalga.jpg",
+    "photographer": "RawatKiran",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
-    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/A_view_of_Pulga_and_Kalga_from_Barsheni_in_Parvati_Valley_of_Kullu_District.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kalga is still needed."
+    "credit": "RawatKiran; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Kalga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kasol/kalga.webp"
   },
   "kasol/barshaini.jpg": {
     "destination": "Barshaini",
-    "commonsTitle": "File:Barshaini Wide River Parbati Himachal Nov21 D72 21275.jpg",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Barshaini_Wide_River_Parbati_Himachal_Nov21_D72_21275.jpg",
-    "photographer": "Timothy A. Gonsalves",
+    "commonsTitle": "File:Barshaini.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Barshaini.jpg",
+    "photographer": "Vishrutpanday",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
-    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Barshaini_Wide_River_Parbati_Himachal_Nov21_D72_21275.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Barshaini is still needed."
+    "credit": "Vishrutpanday; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Barshaini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kasol/barshaini.webp"
   },
   "kasol/grahan.jpg": {
     "destination": "Grahan",
@@ -90,18 +85,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:View_of_Grahan_Village_on_the_way_to_SAR_Pass.jpg",
     "photographer": "Gshashidhar125",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Grahan%20Village%20on%20the%20way%20to%20SAR%20Pass.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Grahan is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/View_of_Grahan_Village_on_the_way_to_SAR_Pass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kasol/grahan.webp",
+    "credit": "Gshashidhar125; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "kasauli/kasauli.jpg": {
     "destination": "Kasauli",
     "commonsTitle": "File:Clouds in Kasauli.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Clouds_in_Kasauli.jpg",
     "license": "CC0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Clouds%20in%20Kasauli.jpg?width=960",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Clouds%20in%20Kasauli.jpg?width=960"
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Clouds_in_Kasauli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Clouds%20in%20Kasauli.jpg?width=960",
+    "photographer": "Pr3y1l"
   },
   "kasauli/kasauli-mall-road.jpg": {
     "destination": "Kasauli Mall Road",
@@ -109,9 +105,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Copy_of_Lower_Mall.JPG",
     "photographer": "Deekaylucknow",
     "license": "CC BY-SA 3.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Copy%20of%20Lower%20Mall.JPG",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kasauli Mall Road is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Copy_of_Lower_Mall.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kasauli/kasauli-mall-road.webp",
+    "credit": "Deekaylucknow; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "kasauli/christ-church-kasauli.jpg": {
     "destination": "Christ Church Kasauli",
@@ -119,10 +115,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:CHRIST_CHURCH,_KASAULI.JPG",
     "photographer": "Suman Wadhwa",
     "license": "CC BY-SA 3.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Suman Wadhwa; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/CHRIST_CHURCH%2C_KASAULI.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Christ Church Kasauli is still needed."
+    "imageUrl": "/images/destinations/kasauli/christ-church-kasauli.webp"
   },
   "kasauli/gilbert-trail-kasauli.jpg": {
     "destination": "Gilbert Trail Kasauli",
@@ -130,10 +125,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Gulbert_trail_Kasauli.jpg",
     "photographer": "ßlåçk Pærl",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "ßlåçk Pærl; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gulbert_trail_Kasauli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Gilbert Trail Kasauli is still needed."
+    "imageUrl": "/images/destinations/kasauli/gilbert-trail-kasauli.webp"
   },
   "kasauli/sunset-point-kasauli.jpg": {
     "destination": "Sunset Point Kasauli",
@@ -141,9 +135,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Sun_point_Kasauli_hill_sattion,_India.jpg",
     "photographer": "Harvinder Chandigarh",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sun%20point%20Kasauli%20hill%20sattion,%20India.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Sunset Point Kasauli is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Sun_point_Kasauli_hill_sattion%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kasauli/sunset-point-kasauli.webp",
+    "credit": "Harvinder Chandigarh; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "kasauli/monkey-point-kasauli.jpg": {
     "destination": "Monkey Point Kasauli",
@@ -165,9 +159,10 @@
     "commonsTitle": "File:Dharampur, district Solan,Himachal Pradesh.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Dharampur,_district_Solan,Himachal_Pradesh.jpg",
     "photographer": "Harvinder Chandigarh",
-    "license": "CC0 1.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dharampur,%20district%20Solan,Himachal%20Pradesh.jpg",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dharampur,%20district%20Solan,Himachal%20Pradesh.jpg?width=960"
+    "license": "CC0",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Dharampur%2C_district_Solan%2CHimachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dharampur,%20district%20Solan,Himachal%20Pradesh.jpg?width=960",
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy."
   },
   "kullu/kullu.jpg": {
     "destination": "Kullu",
@@ -175,10 +170,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kullu_Townscape_with_River_Beas_-_Kullu_-_Himachal_Pradesh_-_2014-05-09_2196.JPG",
     "photographer": "Biswarup Ganguly",
     "license": "CC BY 3.0",
-    "credit": "This file was derived from:  <a href=\"//commons.wikimedia.org/wiki/File:Beas_Valley_-_Palchan_-_Kullu_2014-05-10_2280.JPG\" title=\"File:Beas Valley - Palchan - Kullu 2014-05-10 2280.JPG\">Beas Valley - Palchan - Kullu 2014-05-10 2280.JPG</a><br>",
-    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Kullu_Townscape_with_River_Beas_-_Kullu_-_Himachal_Pradesh_-_2014-05-09_2196.JPG",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kullu is still needed."
+    "credit": "Biswarup Ganguly; CC BY 3.0 (https://creativecommons.org/licenses/by/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Kullu_Townscape_with_River_Beas_-_Kullu_-_Himachal_Pradesh_-_2014-05-09_2196.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kullu/kullu.webp"
   },
   "kullu/naggar-castle.jpg": {
     "destination": "Naggar Castle",
@@ -186,10 +180,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kullu_Valley,_Naggar_Castle,_India.jpg",
     "photographer": "Vyacheslav Argenberg",
     "license": "CC BY 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Vyacheslav Argenberg; CC BY 4.0 (https://creativecommons.org/licenses/by/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Kullu_Valley%2C_Naggar_Castle%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Naggar Castle is still needed."
+    "imageUrl": "/images/destinations/kullu/naggar-castle.webp"
   },
   "kullu/jana-waterfall-kullu.jpg": {
     "destination": "Jana Waterfall Kullu",
@@ -197,19 +190,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Jana_waterfall.jpg",
     "photographer": "Yukti2001",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Jana Waterfall Kullu is still needed."
+    "imageUrl": "/images/destinations/kullu/jana-waterfall-kullu.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Jana_waterfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Yukti2001; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "kullu/raison-kullu.jpg": {
     "destination": "Raison Kullu",
     "commonsTitle": "File:A Panorama at Raison, Himachal Pradesh (The Rafting land) (10441716153).jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:A_Panorama_at_Raison,_Himachal_Pradesh_(The_Rafting_land)_(10441716153).jpg",
-    "photographer": "Vikramdeep Sidhu",
+    "photographer": "Vikramdeep Sidhu from Jhajjar, India",
     "license": "CC BY 2.0",
-    "credit": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/deep_sidhu/10441716153/\">A Panorama @ Raison (The Rafting land)</a>",
+    "credit": "Vikramdeep Sidhu from Jhajjar, India; CC BY 2.0 (https://creativecommons.org/licenses/by/2.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/A_Panorama_at_Raison%2C_Himachal_Pradesh_%28The_Rafting_land%29_%2810441716153%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Raison Kullu is still needed."
+    "imageUrl": "/images/destinations/kullu/raison-kullu.webp"
   },
   "kullu/kais-kullu.jpg": {
     "destination": "Kais Kullu",
@@ -217,9 +210,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Monastery_view.jpg",
     "photographer": "Yukti2001",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Monastery%20view.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kais Kullu is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Monastery_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kullu/kais-kullu.webp",
+    "credit": "Yukti2001; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "kullu/bijli-mahadev-kullu.jpg": {
     "destination": "Bijli Mahadev Kullu",
@@ -227,10 +220,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Bijli_Mahadev.jpg",
     "photographer": "Ashish Sharma",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Ashish Sharma; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Bijli_Mahadev.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Bijli Mahadev Kullu is still needed."
+    "imageUrl": "/images/destinations/kullu/bijli-mahadev-kullu.webp"
   },
   "kullu/vaishno-devi-temple-kullu-himachal-pradesh.jpg": {
     "destination": "Vaishno Devi Temple Kullu Himachal Pradesh",
@@ -238,10 +230,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Vaishno_Devi_Temple_-_Kullu_-_Himachal_Pradesh.jpg",
     "photographer": "nayanamonish",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "nayanamonish; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Vaishno_Devi_Temple_-_Kullu_-_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Vaishno Devi Temple Kullu Himachal Pradesh is still needed."
+    "imageUrl": "/images/destinations/kullu/vaishno-devi-temple-kullu-himachal-pradesh.webp"
   },
   "kullu/raghunath-temple-kullu.jpg": {
     "destination": "Raghunath Temple Kullu",
@@ -249,41 +240,39 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Raghunath_Ji_and_Mata_Sita.jpg",
     "photographer": "Meerah Dhiman",
     "license": "CC BY 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Meerah Dhiman; CC BY 4.0 (https://creativecommons.org/licenses/by/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Raghunath_Ji_and_Mata_Sita.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Raghunath Temple Kullu is still needed."
+    "imageUrl": "/images/destinations/kullu/raghunath-temple-kullu.webp"
   },
   "kullu/sultanpur-palace-kullu.jpg": {
     "destination": "Sultanpur Palace Kullu",
     "commonsTitle": "File:Raja Rupi Kulu Palace.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Raja_Rupi_Kulu_Palace.jpg",
-    "photographer": "John Hill",
+    "photographer": "en:User:John Hill",
     "license": "CC BY-SA 3.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Raja%20Rupi%20Kulu%20Palace.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Sultanpur Palace Kullu is still needed."
+    "credit": "en:User:John Hill; CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Raja_Rupi_Kulu_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/kullu/sultanpur-palace-kullu.webp"
   },
   "spiti-valley/spiti-valley.jpg": {
     "destination": "Spiti Valley",
     "commonsTitle": "File:Cold Desert of Spiti.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Cold_Desert_of_Spiti.jpg",
     "license": "CC0",
-    "credit": "This file was derived from:  <a href=\"//commons.wikimedia.org/wiki/File:Kee_monastery_Spiti_Valley.JPG\" title=\"File:Kee monastery Spiti Valley.JPG\">Kee monastery Spiti Valley.JPG</a><br>",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cold%20Desert%20of%20Spiti.jpg?width=960",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cold%20Desert%20of%20Spiti.jpg?width=960"
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Cold_Desert_of_Spiti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cold%20Desert%20of%20Spiti.jpg?width=960",
+    "photographer": "Poojilsharma07"
   },
   "spiti-valley/key-monastery-spiti.jpg": {
     "destination": "Key Monastery Spiti",
     "commonsTitle": "File:Kee monastery Spiti Valley (edited).jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kee_monastery_Spiti_Valley_(edited).jpg",
-    "photographer": "Kulbhushan Singh Suryawanshi",
+    "photographer": "Original: Kulbhushan Singh Suryawanshi ( website ) Derivative work: Aristeas",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Original: Kulbhushan Singh Suryawanshi ( website ) Derivative work: Aristeas; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Kee_monastery_Spiti_Valley_%28edited%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Key Monastery Spiti is still needed."
+    "imageUrl": "/images/destinations/spiti-valley/key-monastery-spiti.webp"
   },
   "spiti-valley/kibber-spiti.jpg": {
     "destination": "Kibber Spiti",
@@ -291,10 +280,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Bharal_-_Shreeram_M_V_-_Kibber,_Spiti_Valley,_Himachal_Pradesh,_India.jpg",
     "photographer": "Mvshreeram",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Mvshreeram; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Bharal_-_Shreeram_M_V_-_Kibber%2C_Spiti_Valley%2C_Himachal_Pradesh%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kibber Spiti is still needed."
+    "imageUrl": "/images/destinations/spiti-valley/kibber-spiti.webp"
   },
   "spiti-valley/chicham-bridge-spiti.jpg": {
     "destination": "Chicham Bridge Spiti",
@@ -302,10 +290,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicham_Bridge_in_Spiti,_Himachal_01.jpg",
     "photographer": "Vishesh luck",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Vishesh luck; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Chicham_Bridge_in_Spiti%2C_Himachal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chicham Bridge Spiti is still needed."
+    "imageUrl": "/images/destinations/spiti-valley/chicham-bridge-spiti.webp"
   },
   "spiti-valley/langza-spiti.jpg": {
     "destination": "Langza Spiti",
@@ -313,10 +300,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Horses_near_Langza,_Spiti_Valley,_Himachal_Pradesh,_India.jpg",
     "photographer": "Mike Shaw",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Mike Shaw; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Horses_near_Langza%2C_Spiti_Valley%2C_Himachal_Pradesh%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Langza Spiti is still needed."
+    "imageUrl": "/images/destinations/spiti-valley/langza-spiti.webp"
   },
   "spiti-valley/hikkim-spiti.jpg": {
     "destination": "Hikkim Spiti",
@@ -324,9 +310,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Hikkim_Village.jpg",
     "photographer": "Sumita Roy Dutta",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hikkim%20Village.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Hikkim Spiti is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Hikkim_Village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/spiti-valley/hikkim-spiti.webp",
+    "credit": "Sumita Roy Dutta; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "spiti-valley/komic-spiti.jpg": {
     "destination": "Komic Spiti",
@@ -334,10 +320,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Auxiliary_building,_Tangyud_Monastery,_Komic,_Spiti_Valley,_Himachal_Pradesh,_India_01.jpg",
     "photographer": "Mike Shaw",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Mike Shaw; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Auxiliary_building%2C_Tangyud_Monastery%2C_Komic%2C_Spiti_Valley%2C_Himachal_Pradesh%2C_India_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Komic Spiti is still needed."
+    "imageUrl": "/images/destinations/spiti-valley/komic-spiti.webp"
   },
   "spiti-valley/dhankar-monastery-spiti.jpg": {
     "destination": "Dhankar Monastery Spiti",
@@ -345,19 +330,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Soaring_Over_Dhankar_Monastery_(248020239).jpeg",
     "photographer": "Angshuman Chatterjee",
     "license": "CC BY-SA 3.0",
-    "credit": "Imported from <a rel=\"nofollow\" class=\"external text\" href=\"https://500px.com/photo/248020239/soaring-over-dhankar-monastery-by-angshuman-chatterjee\">500px</a> (<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/201807id_/https://drscdn.500px.org/photo/248020239/m%3D2048_k%3D1/v2?webp=true&amp;sig=a1e912007e3654a9dec40bc7ecbad1bd191a969de95d6d25fdd9f77885d2d0db\">archived version</a>) by <a rel=\"nofollow\" class=\"external text\" href=\"https://www.archiveteam.org/index.php?title=500px\">the Archive Team</a>. (<a href=\"https://iw.toolforge.org/import-500px/photo/248020239\" class=\"extiw\" title=\"toolforge:import-500px/photo/248020239\">detail page</a>)",
+    "credit": "Angshuman Chatterjee; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Soaring_Over_Dhankar_Monastery_%28248020239%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Dhankar Monastery Spiti is still needed."
+    "imageUrl": "/images/destinations/spiti-valley/dhankar-monastery-spiti.webp"
   },
   "kinnaur/kinnaur.jpg": {
     "destination": "Kinnaur",
     "commonsTitle": "File:Bhaba- pin pass.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Bhaba-_pin_pass.jpg",
     "license": "CC0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhaba-%20pin%20pass.jpg?width=960",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhaba-%20pin%20pass.jpg?width=960"
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Bhaba-_pin_pass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhaba-%20pin%20pass.jpg?width=960",
+    "photographer": "Laluttam"
   },
   "kinnaur/kalpa-kinnaur.jpg": {
     "destination": "Kalpa Kinnaur",
@@ -365,10 +350,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chini_village_and_Kila_(Kalpa),_Kinnaur,_Himachal_Pradesh_01.jpg",
     "photographer": "Amanpanta1990",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Amanpanta1990; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Chini_village_and_Kila_%28Kalpa%29%2C_Kinnaur%2C_Himachal_Pradesh_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kalpa Kinnaur is still needed."
+    "imageUrl": "/images/destinations/kinnaur/kalpa-kinnaur.webp"
   },
   "kinnaur/roghi-kinnaur.jpg": {
     "destination": "Roghi Kinnaur",
@@ -376,10 +360,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Fish_carving_at_Narayan_Nagini_Temple,_Kinnaur.jpg",
     "photographer": "Tanvi.sharmaaa",
     "license": "CC BY 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Tanvi.sharmaaa; CC BY 4.0 (https://creativecommons.org/licenses/by/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Fish_carving_at_Narayan_Nagini_Temple%2C_Kinnaur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Roghi Kinnaur is still needed."
+    "imageUrl": "/images/destinations/kinnaur/roghi-kinnaur.webp"
   },
   "kinnaur/sangla-kinnaur.jpg": {
     "destination": "Sangla Kinnaur",
@@ -387,7 +370,7 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Apple_and_walnut_orchards_after_a_night_of_snowfall_in_Sangla_in_the_Kinnaur_district_of_the_northern_Indian_state_of_Himachal_Pradesh.webp",
     "photographer": "UnpetitproleX",
     "license": "CC0",
-    "credit": "<a href=\"//commons.wikimedia.org/wiki/File:Orchards_in_snow,_Sangla,_Himachal_Pradesh,_India.jpg\" title=\"File:Orchards in snow, Sangla, Himachal Pradesh, India.jpg\">File:Orchards_in_snow,_Sangla,_Himachal_Pradesh,_India.jpg</a>",
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Apple_and_walnut_orchards_after_a_night_of_snowfall_in_Sangla_in_the_Kinnaur_district_of_the_northern_Indian_state_of_Himachal_Pradesh.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Apple_and_walnut_orchards_after_a_night_of_snowfall_in_Sangla_in_the_Kinnaur_district_of_the_northern_Indian_state_of_Himachal_Pradesh.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
@@ -397,10 +380,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chitkul,_Himachal_Pradesh.jpg",
     "photographer": "Footloosedev",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Footloosedev; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Chitkul%2C_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chitkul Kinnaur is still needed."
+    "imageUrl": "/images/destinations/kinnaur/chitkul-kinnaur.webp"
   },
   "kinnaur/kamru-fort-kinnaur.jpg": {
     "destination": "Kamru Fort Kinnaur",
@@ -408,10 +390,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kamru_Fort,_Kamru_village,_Sangla_Valley,_Himachal_Pradesh_01.jpg",
     "photographer": "Amitabha Gupta",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Amitabha Gupta; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Kamru_Fort%2C_Kamru_village%2C_Sangla_Valley%2C_Himachal_Pradesh_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kamru Fort Kinnaur is still needed."
+    "imageUrl": "/images/destinations/kinnaur/kamru-fort-kinnaur.webp"
   },
   "kinnaur/batseri-kinnaur.jpg": {
     "destination": "Batseri Kinnaur",
@@ -419,7 +400,7 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Batseri_Village_April_10.jpg",
     "photographer": "Harpreetsinghmohali",
     "license": "CC0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Batseri_Village_April_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Batseri_Village_April_10.jpg/960px-Batseri_Village_April_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
@@ -429,18 +410,17 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Himalayan_view_from_Rakchham_village,_Kinnaur,_Himachal_Pradesh,_India-_2014-02-15_12-20.jpg",
     "photographer": "User:Traveller arunava",
     "license": "CC BY-SA 3.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "User:Traveller arunava; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Himalayan_view_from_Rakchham_village%2C_Kinnaur%2C_Himachal_Pradesh%2C_India-_2014-02-15_12-20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Rakchham Kinnaur is still needed."
+    "imageUrl": "/images/destinations/kinnaur/rakchham-kinnaur.webp"
   },
   "chitkul/chitkul.jpg": {
     "destination": "Chitkul",
     "commonsTitle": "File:Chhitkul 3.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chhitkul_3.jpg",
-    "photographer": "English Wikivoyage",
+    "photographer": "(WT-en) Soledad at English Wikivoyage",
     "license": "Public domain",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "No attribution is required for this public-domain work; source details retained here as a courtesy.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Chhitkul_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Chhitkul_3.jpg/960px-Chhitkul_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
@@ -448,12 +428,11 @@
     "destination": "Baspa River Chitkul",
     "commonsTitle": "File:Kinnaur 344 (9527158279).jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kinnaur_344_(9527158279).jpg",
-    "photographer": "Sanyam Bahga",
+    "photographer": "Sanyam Bahga from Roorkee, India",
     "license": "CC BY-SA 2.0",
-    "credit": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/sanyambahga/9527158279/\">Kinnaur 344</a>",
+    "credit": "Sanyam Bahga from Roorkee, India; CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Kinnaur_344_%289527158279%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Baspa River Chitkul is still needed."
+    "imageUrl": "/images/destinations/chitkul/baspa-river-chitkul.webp"
   },
   "chitkul/sangla-kinnaur.jpg": {
     "destination": "Sangla Kinnaur",
@@ -461,10 +440,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chitkul,_Sangla_Valley,_Kinnaur_District,_Himachal_Pradesh.JPG",
     "photographer": "Manojkhurana",
     "license": "CC BY-SA 3.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Manojkhurana; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Chitkul%2C_Sangla_Valley%2C_Kinnaur_District%2C_Himachal_Pradesh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Sangla Kinnaur is still needed."
+    "imageUrl": "/images/destinations/chitkul/sangla-kinnaur.webp"
   },
   "chitkul/rakchham-kinnaur.jpg": {
     "destination": "Rakchham Kinnaur",
@@ -472,10 +450,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Himalayan_view_from_Rakchham_village,_Kinnaur,_Himachal_Pradesh,_India-_2014-02-15_12-20.jpg",
     "photographer": "User:Traveller arunava",
     "license": "CC BY-SA 3.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "User:Traveller arunava; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Himalayan_view_from_Rakchham_village%2C_Kinnaur%2C_Himachal_Pradesh%2C_India-_2014-02-15_12-20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Rakchham Kinnaur is still needed."
+    "imageUrl": "/images/destinations/chitkul/rakchham-kinnaur.webp"
   },
   "chitkul/batseri-kinnaur.jpg": {
     "destination": "Batseri Kinnaur",
@@ -483,7 +460,7 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Batseri_Village_April_10.jpg",
     "photographer": "Harpreetsinghmohali",
     "license": "CC0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Batseri_Village_April_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Batseri_Village_April_10.jpg/960px-Batseri_Village_April_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
@@ -493,10 +470,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kamru_Fort,_Kamru_village,_Sangla_Valley,_Himachal_Pradesh_01.jpg",
     "photographer": "Amitabha Gupta",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Amitabha Gupta; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Kamru_Fort%2C_Kamru_village%2C_Sangla_Valley%2C_Himachal_Pradesh_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kamru Fort Kinnaur is still needed."
+    "imageUrl": "/images/destinations/chitkul/kamru-fort-kinnaur.webp"
   },
   "chitkul/bering-nag-temple-sangla.jpg": {
     "destination": "Bering Nag Temple Sangla",
@@ -504,10 +480,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Shree_Bering_Nag_Ji_Temple,_Sangla,_Himachal_Pradesh.jpg",
     "photographer": "Amitabha Gupta",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Amitabha Gupta; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Shree_Bering_Nag_Ji_Temple%2C_Sangla%2C_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Bering Nag Temple Sangla is still needed."
+    "imageUrl": "/images/destinations/chitkul/bering-nag-temple-sangla.webp"
   },
   "bir-billing/bir-billing.jpg": {
     "destination": "Bir Billing",
@@ -515,10 +490,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Hanuman_Garh_Trek,_Himachal_Pradesh_(Bir_Billing,_Kangra).jpg",
     "photographer": "Chhama Rai",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Chhama Rai; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Hanuman_Garh_Trek%2C_Himachal_Pradesh_%28Bir_Billing%2C_Kangra%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Bir Billing is still needed."
+    "imageUrl": "/images/destinations/bir-billing/bir-billing.webp"
   },
   "bir-billing/billing-paragliding-himachal.jpg": {
     "destination": "Billing Paragliding Himachal",
@@ -526,10 +500,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Adelaida_Sigida_on_a_paragliding_takeoff_at_Bir-Billing.JPG",
     "photographer": "Okorok",
     "license": "CC BY-SA 3.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Okorok; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Adelaida_Sigida_on_a_paragliding_takeoff_at_Bir-Billing.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Billing Paragliding Himachal is still needed."
+    "imageUrl": "/images/destinations/bir-billing/billing-paragliding-himachal.webp"
   },
   "bir-billing/bir-landing-site.jpg": {
     "destination": "Bir Landing Site",
@@ -537,9 +510,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Bir_Billing-_Paragliding_Capital_of_India.jpg",
     "photographer": "Tanvi.sharmaaa",
     "license": "CC BY 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bir%20Billing-%20Paragliding%20Capital%20of%20India.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Bir Landing Site is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Bir_Billing-_Paragliding_Capital_of_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/bir-billing/bir-landing-site.webp",
+    "credit": "Tanvi.sharmaaa; CC BY 4.0 (https://creativecommons.org/licenses/by/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "bir-billing/sherab-ling-monastery-bir.jpg": {
     "destination": "Sherab Ling Monastery Bir",
@@ -547,9 +520,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Sherab-ling.png",
     "photographer": "Dave Kleinschmidt",
     "license": "CC BY-SA 2.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sherab-ling.png",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Sherab Ling Monastery Bir is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Sherab-ling.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/bir-billing/sherab-ling-monastery-bir.webp",
+    "credit": "Dave Kleinschmidt; CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "bir-billing/chokling-monastery-bir.jpg": {
     "destination": "Chokling Monastery Bir",
@@ -557,10 +530,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chokling_Monastery,_Bir,_Himachal_Pradesh.jpg",
     "photographer": "Gannu03",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Gannu03; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Chokling_Monastery%2C_Bir%2C_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chokling Monastery Bir is still needed."
+    "imageUrl": "/images/destinations/bir-billing/chokling-monastery-bir.webp"
   },
   "bir-billing/baijnath-temple-himachal.jpg": {
     "destination": "Baijnath Temple Himachal",
@@ -568,7 +540,7 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:0051423_Baijnath_temple,_Vaidyanatha_mandir,_Baijnath_Himachal_Pradesh_438.jpg",
     "photographer": "Ms Sarah Welch",
     "license": "CC0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/0051423_Baijnath_temple%2C_Vaidyanatha_mandir%2C_Baijnath_Himachal_Pradesh_438.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/0051423_Baijnath_temple%2C_Vaidyanatha_mandir%2C_Baijnath_Himachal_Pradesh_438.jpg/960px-0051423_Baijnath_temple%2C_Vaidyanatha_mandir%2C_Baijnath_Himachal_Pradesh_438.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
@@ -578,10 +550,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Sherab-ling.png",
     "photographer": "Dave Kleinschmidt",
     "license": "CC BY-SA 2.0",
-    "credit": "<a href=\"//commons.wikimedia.org/wiki/Flickr\" class=\"mw-redirect\" title=\"Flickr\">Flickr</a>: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/93085601@N00/2284947777\">Sherab-ling</a>",
+    "credit": "Dave Kleinschmidt; CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Sherab-ling.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Palpung Sherabling Monastery is still needed."
+    "imageUrl": "/images/destinations/bir-billing/palpung-sherabling-monastery.webp"
   },
   "bir-billing/tibetan-colony-bir.jpg": {
     "destination": "Tibetan Colony Bir",
@@ -589,18 +560,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Monks_in_bir_tibetan_colony.jpg",
     "photographer": "Dave Kleinschmidt",
     "license": "CC BY-SA 2.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Monks%20in%20bir%20tibetan%20colony.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Tibetan Colony Bir is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Monks_in_bir_tibetan_colony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/bir-billing/tibetan-colony-bir.webp",
+    "credit": "Dave Kleinschmidt; CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "chamba/chamba-himachal-pradesh.jpg": {
     "destination": "Chamba Himachal Pradesh",
     "commonsTitle": "File:Chamba city and river Ravi, Himachal Pradesh India.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chamba_city_and_river_Ravi,_Himachal_Pradesh_India.jpg",
     "license": "CC0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chamba%20city%20and%20river%20Ravi,%20Himachal%20Pradesh%20India.jpg?width=960",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chamba%20city%20and%20river%20Ravi,%20Himachal%20Pradesh%20India.jpg?width=960"
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Chamba_city_and_river_Ravi%2C_Himachal_Pradesh_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chamba%20city%20and%20river%20Ravi,%20Himachal%20Pradesh%20India.jpg?width=960",
+    "photographer": "Ms Sarah Welch"
   },
   "chamba/laxmi-narayan-temple-chamba.jpg": {
     "destination": "Laxmi Narayan Temple Chamba",
@@ -608,7 +580,7 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:0051723_Lakshmi_Narayan_group_of_temples,_Chamba,_Himachal_Pradesh_030.jpg",
     "photographer": "Ms Sarah Welch",
     "license": "CC0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/0051723_Lakshmi_Narayan_group_of_temples%2C_Chamba%2C_Himachal_Pradesh_030.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/0051723_Lakshmi_Narayan_group_of_temples%2C_Chamba%2C_Himachal_Pradesh_030.jpg/960px-0051723_Lakshmi_Narayan_group_of_temples%2C_Chamba%2C_Himachal_Pradesh_030.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
@@ -618,10 +590,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Carved_doorframe_with_portraits_from_the_Rangmahal,_Chamba,_housed_in_the_Bhuri_Singh_Museum,_Chamba,_Himachal_Pradesh.jpg",
     "photographer": "SpeakingArch",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "SpeakingArch; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Carved_doorframe_with_portraits_from_the_Rangmahal%2C_Chamba%2C_housed_in_the_Bhuri_Singh_Museum%2C_Chamba%2C_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Bhuri Singh Museum Chamba is still needed."
+    "imageUrl": "/images/destinations/chamba/bhuri-singh-museum-chamba.webp"
   },
   "chamba/rang-mahal-chamba.jpg": {
     "destination": "Rang Mahal Chamba",
@@ -629,21 +600,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Fresco_depicting_Parvati_pouring_a_drink_into_Shiva%27s_cup,_circa_18th_century_CE,_Rang_Mahal,_housed_in_the_Bhuri_Singh_Museum,_Chamba,_Himachal_Pradesh.jpg",
     "photographer": "SpeakingArch",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "SpeakingArch; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Fresco_depicting_Parvati_pouring_a_drink_into_Shiva%27s_cup%2C_circa_18th_century_CE%2C_Rang_Mahal%2C_housed_in_the_Bhuri_Singh_Museum%2C_Chamba%2C_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Rang Mahal Chamba is still needed."
+    "imageUrl": "/images/destinations/chamba/rang-mahal-chamba.webp"
   },
   "chamba/chaugan-chamba.jpg": {
     "destination": "Chaugan Chamba",
     "commonsTitle": "File:Chamba (6133148812).jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chamba_(6133148812).jpg",
-    "photographer": "Varun Shiv Kapur",
+    "photographer": "Varun Shiv Kapur from New Delhi, India",
     "license": "CC BY 2.0",
-    "credit": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/varunshiv/6133148812/\">Chamba</a>",
+    "credit": "Varun Shiv Kapur from New Delhi, India; CC BY 2.0 (https://creativecommons.org/licenses/by/2.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Chamba_%286133148812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chaugan Chamba is still needed."
+    "imageUrl": "/images/destinations/chamba/chaugan-chamba.webp"
   },
   "chamba/khajjiar-himachal-pradesh.jpg": {
     "destination": "Khajjiar Himachal Pradesh",
@@ -651,10 +620,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:A_view_of_Khajjiar_,Chamba,Himachal_Pradesh,India_01.jpg",
     "photographer": "Harvinder Chandigarh",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Harvinder Chandigarh; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/A_view_of_Khajjiar_%2CChamba%2CHimachal_Pradesh%2CIndia_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Khajjiar Himachal Pradesh is still needed."
+    "imageUrl": "/images/destinations/chamba/khajjiar-himachal-pradesh.webp"
   },
   "chamba/kalatop-khajjiar-sanctuary.jpg": {
     "destination": "Kalatop Khajjiar Sanctuary",
@@ -662,9 +630,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kalatop-Khajjiar_Wild_Life_Sanctuary.jpg",
     "photographer": "Vishrutpanday",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kalatop-Khajjiar%20Wild%20Life%20Sanctuary.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kalatop Khajjiar Sanctuary is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Kalatop-Khajjiar_Wild_Life_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/chamba/kalatop-khajjiar-sanctuary.webp",
+    "credit": "Vishrutpanday; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "chamba/chamera-lake-chamba.jpg": {
     "destination": "Chamera Lake Chamba",
@@ -672,10 +640,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Pir_Panjal_%26_Chamera_Lake.jpg",
     "photographer": "Amit J Sangekar",
     "license": "CC BY-SA 4.0",
-    "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+    "credit": "Amit J Sangekar; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives.",
     "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Pir_Panjal_%26_Chamera_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chamera Lake Chamba is still needed."
+    "imageUrl": "/images/destinations/chamba/chamera-lake-chamba.webp"
   },
   "shimla/chail-palace.jpg": {
     "destination": "Chail Palace",
@@ -683,8 +650,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Palace_Chail.jpg",
     "photographer": "Sidnanda",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chail Palace is still needed."
+    "imageUrl": "/images/destinations/shimla/chail-palace.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Palace_Chail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Sidnanda; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "shimla/kufri-view.jpg": {
     "destination": "Kufri",
@@ -692,17 +660,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Great_Himalaya_view_from_Kufri,_Shimla.jpg",
     "photographer": "Sharan.robinson",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kufri is still needed."
+    "imageUrl": "/images/destinations/shimla/kufri-view.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Great_Himalaya_view_from_Kufri%2C_Shimla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Sharan.robinson; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "shimla/narkanda.jpg": {
     "destination": "Narkanda",
     "commonsTitle": "File:Narkanda DSC 5929 (21487303793).jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Narkanda_DSC_5929_(21487303793).jpg",
-    "photographer": "Ashish Gupta",
+    "photographer": "Ashish Gupta from Noida, India",
     "license": "CC BY 2.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Narkanda is still needed."
+    "imageUrl": "/images/destinations/shimla/narkanda.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Narkanda_DSC_5929_%2821487303793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Ashish Gupta from Noida, India; CC BY 2.0 (https://creativecommons.org/licenses/by/2.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "shimla/mashobra.jpg": {
     "destination": "Mashobra",
@@ -710,8 +680,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Mashobra_1.jpg",
     "photographer": "Supreet",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Mashobra is still needed."
+    "imageUrl": "/images/destinations/shimla/mashobra.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Mashobra_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Supreet; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "shimla/naldehra.jpg": {
     "destination": "Naldehra",
@@ -719,8 +690,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Naldehra,_Himachal_Pradesh,_India_-_panoramio.jpg",
     "photographer": "lalit890",
     "license": "CC BY 3.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Naldehra is still needed."
+    "imageUrl": "/images/destinations/shimla/naldehra.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Naldehra%2C_Himachal_Pradesh%2C_India_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "lalit890; CC BY 3.0 (https://creativecommons.org/licenses/by/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "shimla/jakhu-temple.jpg": {
     "destination": "Jakhu Temple",
@@ -728,8 +700,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Shimla_20211219_145646.jpg",
     "photographer": "KUMAR2912",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Jakhu Temple is still needed."
+    "imageUrl": "/images/destinations/shimla/jakhu-temple.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Shimla_20211219_145646.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "KUMAR2912; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "shimla/ridge.jpg": {
     "destination": "The Ridge and Mall Road, Shimla",
@@ -737,8 +710,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Ridge-_Shimla.jpg",
     "photographer": "Laluttam",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for The Ridge and Mall Road, Shimla is still needed."
+    "imageUrl": "/images/destinations/shimla/ridge.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/The_Ridge-_Shimla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Laluttam; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "manali/solang-valley.jpg": {
     "destination": "Solang Valley",
@@ -746,8 +720,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:SolangValley.jpg",
     "photographer": "Abhishekkhanke",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Solang Valley is still needed."
+    "imageUrl": "/images/destinations/manali/solang-valley.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/SolangValley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Abhishekkhanke; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "manali/atal-tunnel.jpg": {
     "destination": "Atal Tunnel",
@@ -755,8 +730,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Atal_Tunnel_01.jpg",
     "photographer": "Jagseer S Sidhu",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Atal Tunnel is still needed."
+    "imageUrl": "/images/destinations/manali/atal-tunnel.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Atal_Tunnel_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Jagseer S Sidhu; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "chamba/dainkund-peak.jpg": {
     "destination": "Dainkund Peak",
@@ -764,8 +740,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Dainkund_Peak.jpg",
     "photographer": "Abhyuday Bhandari",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Dainkund Peak is still needed."
+    "imageUrl": "/images/destinations/chamba/dainkund-peak.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Dainkund_Peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Abhyuday Bhandari; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "chamba/bharmour.jpg": {
     "destination": "Bharmour",
@@ -773,8 +750,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chaurasi_Dham.jpg",
     "photographer": "Jaryal007",
     "license": "CC BY-SA 3.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Bharmour is still needed."
+    "imageUrl": "/images/destinations/chamba/bharmour.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Chaurasi_Dham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Jaryal007; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/naddi.jpg": {
     "destination": "Naddi Village",
@@ -782,25 +760,29 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Naddi_Village.jpg",
     "photographer": "Sitikantha kheti",
     "license": "CC BY 3.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Naddi Village is still needed."
+    "imageUrl": "/images/destinations/dharamshala/naddi.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Naddi_Village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Sitikantha kheti; CC BY 3.0 (https://creativecommons.org/licenses/by/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/kareri-lake.jpg": {
     "destination": "Kareri Lake",
     "commonsTitle": "File:Kareri Lake.JPG",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kareri_Lake.JPG",
-    "photographer": "Shalabh",
-    "license": "CC BY-SA 3.0 / GFDL 1.2+",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kareri Lake is still needed."
+    "photographer": "Shalabh ( talk )",
+    "license": "CC BY-SA 3.0",
+    "imageUrl": "/images/destinations/dharamshala/kareri-lake.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Kareri_Lake.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Shalabh ( talk ); CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/bhagsu-waterfall.jpg": {
     "destination": "Bhagsunag Waterfall",
     "commonsTitle": "File:Bhagsu waterfall at Bhagsunag.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Bhagsu_waterfall_at_Bhagsunag.jpg",
     "photographer": "Muskaanjain0504",
-    "license": "CC0 1.0",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhagsu_waterfall_at_Bhagsunag.jpg?width=960"
+    "license": "CC0",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhagsu_waterfall_at_Bhagsunag.jpg?width=960",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Bhagsu_waterfall_at_Bhagsunag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "No attribution is required by CC0; source details retained here as a courtesy."
   },
   "dharamshala/palampur-tea.jpg": {
     "destination": "Palampur tea plantation",
@@ -808,8 +790,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Palampur_tea_plantation,_Himachal_Pradesh,_India.jpg",
     "photographer": "UnpetitproleX",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Palampur tea plantation is still needed."
+    "imageUrl": "/images/destinations/dharamshala/palampur-tea.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Palampur_tea_plantation%2C_Himachal_Pradesh%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "UnpetitproleX; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/triund.jpg": {
     "destination": "Triund",
@@ -817,8 +800,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Triund_view_HIMachal.jpg",
     "photographer": "Harminder singh saini",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Triund is still needed."
+    "imageUrl": "/images/destinations/dharamshala/triund.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Triund_view_HIMachal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Harminder singh saini; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/kangra-fort.jpg": {
     "destination": "Kangra Fort",
@@ -826,8 +810,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kangra_Fort_Front_Wide_view.jpg",
     "photographer": "Rajit Ajay Pandya",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kangra Fort is still needed."
+    "imageUrl": "/images/destinations/dharamshala/kangra-fort.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Kangra_Fort_Front_Wide_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Rajit Ajay Pandya; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "spiti-valley/tabo-monastery.jpg": {
     "destination": "Tabo Monastery",
@@ -835,8 +820,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Tabo_Monastery_WLM22-7522.jpg",
     "photographer": "Schwiki",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Tabo Monastery is still needed."
+    "imageUrl": "/images/destinations/spiti-valley/tabo-monastery.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Tabo_Monastery_WLM22-7522.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Schwiki; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "spiti-valley/chandratal.jpg": {
     "destination": "Chandratal Lake",
@@ -844,8 +830,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chandratal_Lake,_Himachal_Pradesh.jpg",
     "photographer": "Vivek Kumar Srivastava",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chandratal Lake is still needed."
+    "imageUrl": "/images/destinations/spiti-valley/chandratal.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Chandratal_Lake%2C_Himachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Vivek Kumar Srivastava; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "kinnaur/nako-village.jpg": {
     "destination": "Nako Village",
@@ -853,8 +840,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Nako_Village_Kinnaur.jpg",
     "photographer": "Nrr1729",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Nako Village is still needed."
+    "imageUrl": "/images/destinations/kinnaur/nako-village.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Nako_Village_Kinnaur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Nrr1729; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "kinnaur/reckong-peo.jpg": {
     "destination": "Reckong Peo",
@@ -862,8 +850,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Reckong_Peo,_Kinnaur,_Himachal_Pradesh_02.jpg",
     "photographer": "Amanpanta1990",
     "license": "CC BY-SA 4.0",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Reckong Peo is still needed."
+    "imageUrl": "/images/destinations/kinnaur/reckong-peo.webp",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Reckong_Peo%2C_Kinnaur%2C_Himachal_Pradesh_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "credit": "Amanpanta1990; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "shimla/theog.jpg": {
     "destination": "Theog",
@@ -871,19 +860,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Theog_Town.jpg",
     "photographer": "Sunil22 Sharma",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Theog%20Town.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Theog is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Theog_Town.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/shimla/theog.webp",
+    "credit": "Sunil22 Sharma; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "shimla/fagu.jpg": {
     "destination": "Fagu",
     "commonsTitle": "File:Fagu.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Fagu.jpg",
-    "photographer": "Manish Anand",
+    "photographer": "Gunit Anand",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Fagu.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Fagu is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Fagu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/shimla/fagu.webp",
+    "credit": "Gunit Anand; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "manali/sissu.jpg": {
     "destination": "Sissu",
@@ -891,9 +880,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Sissu_in_Autumn.jpg",
     "photographer": "Sirazee",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sissu%20in%20Autumn.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Sissu is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Sissu_in_Autumn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/manali/sissu.webp",
+    "credit": "Sirazee; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "manali/old-manali.jpg": {
     "destination": "Old Manali",
@@ -901,9 +890,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Old_manali.jpg",
     "photographer": "Nrr1729",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Old%20manali.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Old Manali is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Old_manali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/manali/old-manali.webp",
+    "credit": "Nrr1729; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "manali/hampta-valley.jpg": {
     "destination": "Hampta Valley",
@@ -911,9 +900,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Hampta_Valley_-_panoramio.jpg",
     "photographer": "mkasiak",
     "license": "CC BY 3.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hampta%20Valley%20-%20panoramio.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Hampta Valley is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Hampta_Valley_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/manali/hampta-valley.webp",
+    "credit": "mkasiak; CC BY 3.0 (https://creativecommons.org/licenses/by/3.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "spiti-valley/kaza.jpg": {
     "destination": "Kaza",
@@ -921,9 +910,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Downtown_Kaza._Spiti.jpg",
     "photographer": "John Hill",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Downtown%20Kaza.%20Spiti.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kaza is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Downtown_Kaza._Spiti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/spiti-valley/kaza.webp",
+    "credit": "John Hill; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "spiti-valley/hikkim-village.jpg": {
     "destination": "Hikkim",
@@ -931,9 +920,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Hikkim_Village.jpg",
     "photographer": "Sumita Roy Dutta",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hikkim%20Village.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Hikkim is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Hikkim_Village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/spiti-valley/hikkim-village.webp",
+    "credit": "Sumita Roy Dutta; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "spiti-valley/pin-valley.jpg": {
     "destination": "Pin Valley",
@@ -941,9 +930,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Pin_Valley_Spiti.jpg",
     "photographer": "Greatescaperoutes",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pin%20Valley%20Spiti.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Pin Valley is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Pin_Valley_Spiti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/spiti-valley/pin-valley.webp",
+    "credit": "Greatescaperoutes; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "spiti-valley/gue-village.jpg": {
     "destination": "Gue Village",
@@ -951,17 +940,19 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Gue_village_gateway.jpg",
     "photographer": "Nrr1729",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gue%20village%20gateway.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Gue Village is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Gue_village_gateway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/spiti-valley/gue-village.webp",
+    "credit": "Nrr1729; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "chamba/dalhousie-town.jpg": {
     "destination": "Dalhousie",
     "commonsTitle": "File:Dalhousie5.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Dalhousie5.jpg",
     "license": "Public domain",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dalhousie5.jpg?width=960",
-    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dalhousie5.jpg?width=960"
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Dalhousie5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dalhousie5.jpg?width=960",
+    "photographer": "Sonusandhu",
+    "credit": "No attribution is required for this public-domain work; source details retained here as a courtesy."
   },
   "chamba/kalatop.jpg": {
     "destination": "Kalatop",
@@ -969,9 +960,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Kalatop-Khajjiar_Wild_Life_Sanctuary.jpg",
     "photographer": "Vishrutpanday",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kalatop-Khajjiar%20Wild%20Life%20Sanctuary.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Kalatop is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Kalatop-Khajjiar_Wild_Life_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/chamba/kalatop.webp",
+    "credit": "Vishrutpanday; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "chamba/sach-pass.jpg": {
     "destination": "Sach Pass",
@@ -979,9 +970,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Sach_Pass_-_Dalhousie.jpg",
     "photographer": "Sadhana mus",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sach%20Pass%20-%20Dalhousie.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Sach Pass is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Sach_Pass_-_Dalhousie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/chamba/sach-pass.webp",
+    "credit": "Sadhana mus; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/mcleodganj.jpg": {
     "destination": "McLeodganj",
@@ -989,9 +980,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:McLeodganj.jpg",
     "photographer": "Ashray1999",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/McLeodganj.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for McLeodganj is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/McLeodganj.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/dharamshala/mcleodganj.webp",
+    "credit": "Ashray1999; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/dharamkot.jpg": {
     "destination": "Dharamkot",
@@ -999,9 +990,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Night_View_of_Dharamkot.jpg",
     "photographer": "Mohdirfaniitmandi",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Night%20View%20of%20Dharamkot.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Dharamkot is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Night_View_of_Dharamkot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/dharamshala/dharamkot.webp",
+    "credit": "Mohdirfaniitmandi; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/chamunda-devi-temple.jpg": {
     "destination": "Chamunda Devi Temple",
@@ -1009,9 +1000,9 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Chamunda_Devi_Temple.jpg",
     "photographer": "Guptaele",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chamunda%20Devi%20Temple.jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Chamunda Devi Temple is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Chamunda_Devi_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/dharamshala/chamunda-devi-temple.webp",
+    "credit": "Guptaele; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   },
   "dharamshala/andretta.jpg": {
     "destination": "Andretta",
@@ -1019,8 +1010,8 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Beatiful_House,_Andretta_(HP).jpg",
     "photographer": "Kala Kalwanu",
     "license": "CC BY-SA 4.0",
-    "fileUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beatiful%20House,%20Andretta%20(HP).jpg",
-    "imageUrl": null,
-    "missingReason": "A verified public-domain or CC0 photograph for Andretta is still needed."
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Beatiful_House%2C_Andretta_%28HP%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "imageUrl": "/images/destinations/dharamshala/andretta.webp",
+    "credit": "Kala Kalwanu; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Resized and converted to WebP; mark these changes and provide the same or a compatible licence for CC BY-SA derivatives."
   }
 }

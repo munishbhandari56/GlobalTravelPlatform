@@ -7,6 +7,8 @@ export type DestinationPhoto = {
   commonsTitle?: string;
   photographer?: string;
   license?: string;
+  credit?: string;
+  fileUrl?: string;
   missingReason?: string;
 };
 
@@ -43,6 +45,7 @@ export type Destination = {
   intro: string;
   bestTime: string;
   heroPhotoKey: string;
+  heroImageUrl?: string;
   attractions: DestinationAttraction[];
   dayRoutes: DayRoute[];
   multiDayNote: string;

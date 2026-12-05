@@ -81,14 +81,14 @@ for (const page of destinationPages) {
 
 const sql = [
   "-- Generated from src/data. Re-run `npm run db:seed:generate` after editing source content.",
-  "-- Public image URLs are included only for CC0 / public-domain photo records.",
+  "-- Public image URLs are included for verified reusable photo records; attribution and licence details are stored in photo_rights.",
   "begin;\n",
   insert("destination_groups", ["slug", "title", "display_order"], destinationGroups.map((group, index) => [sqlString(group.id), sqlString(group.title), String(index + 1)]), ["slug"]),
   insert("destination_photos", ["photo_key", "destination_name", "image_url", "missing_reason"], Object.entries(photoCredits).map(([key, photo]) => {
     const license = (photo.license ?? "").toLowerCase();
-    const clearedForPublicUse = /^cc0(?:\b|\s)|^public domain\b/.test(license);
+    const clearedForPublicUse = /^(?:cc0(?:\b|\s)|public domain\b|cc by(?:-sa)?\s+[234]\.0\b)/i.test(license);
     const imageUrl = clearedForPublicUse ? photo.imageUrl : null;
-    const fallback = photo.missingReason ?? (imageUrl ? null : `A verified public-domain or CC0 photograph for ${photo.destination} is still needed.`);
+    const fallback = photo.missingReason ?? (imageUrl ? null : `A destination-specific photo for ${photo.destination} with clearly verified free reuse permission is still needed.`);
     return [sqlString(key), sqlString(photo.destination), sqlString(imageUrl), sqlString(fallback)];
   }), ["photo_key"]),
   insert("photo_rights", ["photo_key", "commons_title", "source_page", "photographer", "license", "credit_html", "file_url"], Object.entries(photoCredits).map(([key, photo]) => [sqlString(key), sqlString(photo.commonsTitle), sqlString(photo.sourcePage), sqlString(photo.photographer), sqlString(photo.license), sqlString(photo.credit), sqlString(photo.fileUrl)]), ["photo_key"]),
