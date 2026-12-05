@@ -177,9 +177,14 @@ async function DestinationPageContent({ slug }: { slug: string }) {
                       <p className="mt-3 leading-7 text-slate-600">{regionGuide.duration}</p>
                     </div>
                     <div className="rounded-2xl bg-[#12304a] p-5 text-white sm:max-w-sm">
-                      <h4 className="font-extrabold">Local stay and experiences</h4>
-                      <p className="mt-2 text-sm leading-6 text-white/75">{regionGuide.stay}</p>
-                      <ul className="mt-3 flex flex-wrap gap-2">{regionGuide.experiences.map((item) => <li key={item} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/85">{item}</li>)}</ul>
+                      <div>
+                        <h4 className="font-extrabold">Where to stay</h4>
+                        <p className="mt-2 text-sm leading-6 text-white/75">{regionGuide.stay}</p>
+                      </div>
+                      <div className="mt-5 border-t border-white/15 pt-4">
+                        <h4 className="font-extrabold">Local experiences</h4>
+                        <ul className="mt-3 flex flex-wrap gap-2">{regionGuide.experiences.map((item) => <li key={item} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/85">{item}</li>)}</ul>
+                      </div>
                     </div>
                   </div>
                   <h4 className="mt-8 font-extrabold text-[#12304a]">Approximate route distances</h4>
@@ -206,7 +211,8 @@ async function DestinationPageContent({ slug }: { slug: string }) {
                 </section>
 
                 <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
-                  <h3 className="font-extrabold text-[#12304a]">Weather, road and personal safety</h3>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-800">Before you go</p>
+                  <h3 className="mt-1 font-extrabold text-[#12304a]">Travel and safety guidance</h3>
                   <ul className="mt-3 grid gap-2 text-sm leading-6 text-slate-700 sm:grid-cols-2">{regionGuide.safety.map((tip) => <li key={tip}>• {tip}</li>)}</ul>
                   <p className="mt-4 text-xs leading-5 text-slate-500">General guidance only. Check current local and official advisories before travel; use registered guides/operators for adventure activities.</p>
                 </aside>
