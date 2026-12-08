@@ -24,3 +24,28 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.journey-map-marker {
+  border: 0;
+  background: transparent;
+}
+
+.journey-map-marker span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid white;
+  border-radius: 50% 50% 50% 0;
+  background: #1f6b57;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 35%);
+  transform: rotate(-45deg);
+}
+
+.leaflet-container {
+  z-index: 0;
+  font: inherit;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+}

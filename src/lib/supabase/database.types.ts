@@ -102,6 +102,10 @@ type EnquiryRow = {
   travel_date: string | null;
   traveller_count: string;
   start_location: string | null;
+  start_location_address: string | null;
+  start_location_latitude: number | null;
+  start_location_longitude: number | null;
+  start_location_source: "dropdown" | "map" | null;
   trip_days: number;
   traveller_type: string;
   interests: string;

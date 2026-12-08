@@ -4,8 +4,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { photoCredits } from "@/data/destinations";
+import { destinations as destinationGuides, photoCredits } from "@/data/destinations";
+import { primaryDestinationSlugs, getPrimaryDestinationBySlug } from "@/data/primary-destinations";
+import { getDestinationGroupForSlug } from "@/data/destination-groups";
 import { PhotoCreditsDisclosure } from "@/components/photo-credits-disclosure";
+import { JourneySearchSelect, type JourneyOption } from "@/components/journey-search-select";
+import { StartingLocationMapModal, type JourneyMapLocation, type JourneyMapKnownLocation } from "@/components/starting-location-map-modal";
 import { regionGuides } from "@/data/region-guides";
 import {
   Search,
@@ -16,6 +20,7 @@ import {
   Hotel,
   Car,
   Compass,
+  Map as MapIcon,
   MessageCircle,
   ArrowRight,
   Menu,
@@ -31,6 +36,66 @@ const destinations = [
   { slug: "dharamshala", name: "Dharamshala", region: "Himachal Pradesh", image: "photo-1655469795982-40b85d7faf92", tag: "Culture & Nature", description: "Find Tibetan culture, cedar forests and far-reaching views of the Dhauladhar range.", dayTrip: "McLeod Ganj is a nearby half-day visit." },
   { slug: "dalhousie", name: "Dalhousie", region: "Himachal Pradesh", image: "photo-1500530855697-b586d89ba3ee", tag: "Scenic Escape", description: "A peaceful hill town of old-world streets, meadows and grand Himalayan panoramas.", dayTrip: "Khajjiar is a classic day trip nearby." },
 ];
+
+const journeyDestinationOptions: JourneyOption[] = [
+  ...primaryDestinationSlugs.flatMap((slug) => {
+    const destination = getPrimaryDestinationBySlug(slug);
+    return destination ? [{ value: destination.slug, label: destination.name, detail: "Himachal Pradesh · Regional guide" }] : [];
+  }),
+  ...destinationGuides.map((destination) => ({
+    value: destination.slug,
+    label: destination.name,
+    detail: "Himachal Pradesh · Destination guide",
+  })),
+];
+
+const startingLocationOptions: (JourneyOption & { latitude: number; longitude: number })[] = [
+  { value: "Chandigarh", label: "Chandigarh", detail: "Chandigarh", latitude: 30.7333, longitude: 76.7794 },
+  { value: "Delhi", label: "Delhi", detail: "Delhi NCR", latitude: 28.6139, longitude: 77.209 },
+  { value: "Shimla", label: "Shimla", detail: "Himachal Pradesh", latitude: 31.1048, longitude: 77.1734 },
+  { value: "Manali", label: "Manali", detail: "Himachal Pradesh", latitude: 32.2432, longitude: 77.1892 },
+  { value: "Dharamshala", label: "Dharamshala", detail: "Himachal Pradesh", latitude: 32.219, longitude: 76.3234 },
+  { value: "Pathankot", label: "Pathankot", detail: "Punjab", latitude: 32.2643, longitude: 75.6421 },
+  { value: "Kalka", label: "Kalka", detail: "Haryana", latitude: 30.8398, longitude: 76.9322 },
+  { value: "Amritsar", label: "Amritsar", detail: "Punjab", latitude: 31.634, longitude: 74.8723 },
+  { value: "Jalandhar", label: "Jalandhar", detail: "Punjab", latitude: 31.326, longitude: 75.5762 },
+  { value: "Ludhiana", label: "Ludhiana", detail: "Punjab", latitude: 30.9009, longitude: 75.8573 },
+  { value: "Dehradun", label: "Dehradun", detail: "Uttarakhand", latitude: 30.3165, longitude: 78.0322 },
+  { value: "Jammu", label: "Jammu", detail: "Jammu and Kashmir", latitude: 32.7266, longitude: 74.857 },
+  { value: "Ambala", label: "Ambala", detail: "Haryana", latitude: 30.3782, longitude: 76.7767 },
+  { value: "Karnal", label: "Karnal", detail: "Haryana", latitude: 29.6857, longitude: 76.9905 },
+  { value: "Panipat", label: "Panipat", detail: "Haryana", latitude: 29.3909, longitude: 76.9635 },
+  { value: "Meerut", label: "Meerut", detail: "Uttar Pradesh", latitude: 28.9845, longitude: 77.7064 },
+  { value: "Noida", label: "Noida", detail: "Delhi NCR", latitude: 28.5355, longitude: 77.391 },
+  { value: "Gurugram", label: "Gurugram", detail: "Delhi NCR", latitude: 28.4595, longitude: 77.0266 },
+  { value: "Agra", label: "Agra", detail: "Uttar Pradesh", latitude: 27.1767, longitude: 78.0081 },
+  { value: "Lucknow", label: "Lucknow", detail: "Uttar Pradesh", latitude: 26.8467, longitude: 80.9462 },
+  { value: "Haridwar", label: "Haridwar", detail: "Uttarakhand", latitude: 29.9457, longitude: 78.1642 },
+  { value: "Rishikesh", label: "Rishikesh", detail: "Uttarakhand", latitude: 30.0869, longitude: 78.2676 },
+  { value: "Srinagar", label: "Srinagar", detail: "Jammu and Kashmir", latitude: 34.0837, longitude: 74.7973 },
+  { value: "Jaipur", label: "Jaipur", detail: "Rajasthan", latitude: 26.9124, longitude: 75.7873 },
+];
+
+const primaryGuideIds: Record<string, string> = {
+  shimla: "shimla",
+  manali: "manali",
+  dharamshala: "dharamshala",
+  dalhousie: "dalhousie-chamba",
+};
+
+const tripDurationOptions = [
+  ...Array.from({ length: 15 }, (_, index) => `${index + 1} day${index === 0 ? "" : "s"}`),
+  "16–20 days",
+  "21–30 days",
+  "30+ days",
+];
+
+function findJourneyDestination(value: string) {
+  const normalized = value.trim().toLocaleLowerCase();
+  return journeyDestinationOptions.find((option) =>
+    option.value.toLocaleLowerCase() === normalized || option.label.toLocaleLowerCase() === normalized,
+  );
+}
 
 const moreDestinations = [
   { name: "Kasol", slug: "kasol", photoKey: "kasol/kasol.jpg", description: "Riverside cafés and pine forests in the Parvati Valley.", tripNote: "A relaxed day visit from Manali or Kullu; allow extra time for road conditions." },
@@ -60,10 +125,17 @@ export default function Home() {
   const [moreDestinationCards, setMoreDestinationCards] = useState<MoreDestinationCard[]>(moreDestinations);
   const [language, setLanguage] = useState("EN");
   const [destination, setDestination] = useState("");
+  const [destinationSlug, setDestinationSlug] = useState("");
   const [travelDate, setTravelDate] = useState("");
   const [travelers, setTravelers] = useState("2 Travelers");
   const [startLocation, setStartLocation] = useState("");
+  const [customStartLocation, setCustomStartLocation] = useState("");
+  const [originSource, setOriginSource] = useState<"dropdown" | "map" | null>(null);
+  const [mapOrigin, setMapOrigin] = useState<JourneyMapLocation | null>(null);
+  const [isMapOpen, setIsMapOpen] = useState(false);
   const [tripDays, setTripDays] = useState("3 days");
+  const [exactTripDays, setExactTripDays] = useState("");
+  const [plannedTripDays, setPlannedTripDays] = useState<number | null>(null);
   const [interests, setInterests] = useState("Nature and culture");
   const [pace, setPace] = useState("Balanced");
   const [travelerType, setTravelerType] = useState("Family");
@@ -80,13 +152,18 @@ export default function Home() {
   const [enquiryMessage, setEnquiryMessage] = useState("");
   const [submissionKey, setSubmissionKey] = useState<string | null>(null);
   const [companyWebsite, setCompanyWebsite] = useState("");
+  const [plannerMessage, setPlannerMessage] = useState("");
 
   useEffect(() => {
     let active = true;
     const requestedDestination = new URLSearchParams(window.location.search).get("destination");
     const prefillTimeout = requestedDestination
       ? window.setTimeout(() => {
-          if (active) setDestination(requestedDestination);
+          if (active) {
+            const match = findJourneyDestination(requestedDestination);
+            setDestination(match?.label ?? requestedDestination);
+            setDestinationSlug(match?.value ?? "");
+          }
         }, 0)
       : undefined;
 
@@ -124,21 +201,68 @@ export default function Home() {
 
   const hindi = language === "HI";
 
+  function handleDestinationSelection(value: string) {
+    const match = findJourneyDestination(value);
+    setDestination(match?.label ?? value);
+    setDestinationSlug(match?.value ?? "");
+    setTripDraft(null);
+    setPlannedTripDays(null);
+    setPlannerMessage("");
+  }
+
+  function handleStartingLocationSelection(value: string) {
+    setStartLocation(value);
+    setOriginSource(value === "__other__" ? null : "dropdown");
+    setMapOrigin(null);
+    if (value !== "__other__") setCustomStartLocation("");
+    setTripDraft(null);
+    setPlannedTripDays(null);
+    setPlannerMessage("");
+  }
+
+  function confirmMapOrigin(location: JourneyMapLocation) {
+    setMapOrigin(location);
+    setStartLocation(location.name);
+    setCustomStartLocation("");
+    setOriginSource("map");
+    setTripDraft(null);
+    setPlannedTripDays(null);
+    setPlannerMessage("");
+    setIsMapOpen(false);
+  }
+
   function showTripDraft() {
-    const value = destination.toLowerCase();
-    const groupId = value.includes("shimla") || value.includes("kasauli") ? "shimla"
-      : value.includes("manali") || value.includes("kasol") || value.includes("kullu") ? "manali"
-      : value.includes("kinnaur") || value.includes("chitkul") ? "kinnaur"
-      : value.includes("spiti") || value.includes("kaza") ? "spiti"
-      : value.includes("dalhousie") || value.includes("chamba") || value.includes("khajjiar") ? "dalhousie-chamba"
-      : value.includes("dharam") || value.includes("bir") || value.includes("palampur") ? "dharamshala"
-      : undefined;
+    if (!destination.trim()) {
+      setTripDraft(null);
+      setPlannerMessage("Choose a destination to create your trip outline.");
+      return;
+    }
+
+    const isDurationRange = tripDays.includes("–") || tripDays === "30+ days";
+    const requestedDays = isDurationRange ? Number(exactTripDays) : Number.parseInt(tripDays, 10);
+    const rangeMinimum = tripDays === "16–20 days" ? 16 : tripDays === "21–30 days" ? 21 : 31;
+    const rangeMaximum = tripDays === "16–20 days" ? 20 : tripDays === "21–30 days" ? 30 : 365;
+    if (!Number.isInteger(requestedDays) || requestedDays < (isDurationRange ? rangeMinimum : 1) || requestedDays > (isDurationRange ? rangeMaximum : 15)) {
+      setTripDraft(null);
+      setPlannerMessage(isDurationRange
+        ? `Enter an exact trip length from ${rangeMinimum} to ${rangeMaximum} days for the ${tripDays} range.`
+        : "Choose a valid trip length.");
+      return;
+    }
+
+    const resolvedStartLocation = startLocation === "__other__" ? customStartLocation.trim() : startLocation.trim();
+    if (startLocation === "__other__" && !resolvedStartLocation) {
+      setTripDraft(null);
+      setPlannerMessage("Enter your starting city or town, or choose a suggested location.");
+      return;
+    }
+
+    const groupId = primaryGuideIds[destinationSlug] ?? getDestinationGroupForSlug(destinationSlug)?.id;
     const guide = groupId ? regionGuides[groupId] : undefined;
-    const requestedDays = Math.max(1, Number.parseInt(tripDays, 10) || 1);
     const plans = guide?.dayPlans.slice(0, requestedDays) ?? [];
     const planText = plans.length
       ? plans.map((day, index) => `Day ${index + 1} · Base: ${day.base}\n${day.route.join(" → ")}\n${day.total}${day.note ? `\nNote: ${day.note}` : ""}`).join("\n\n")
-      : "Choose a destination from one of the six Himachal regions to see the available route outlines.";
+      : "A regional day-by-day outline is not available for this destination yet. The selected destination and trip details are ready to share as an enquiry.";
     const coverageNote = plans.length > 0 && plans.length < requestedDays
       ? `\n\nThe regional guide currently has ${plans.length} route outline${plans.length === 1 ? "" : "s"}. Plan remaining days around arrival, rest or additional locally verified stops.`
       : "";
@@ -146,7 +270,12 @@ export default function Home() {
     setEnquirySubmitted(false);
     setEnquiryMessage("");
     setSubmissionKey(null);
-    setTripDraft(`Trip enquiry draft\nDestination: ${destination || "Any destination"}\nStarting from: ${startLocation || "Not specified"} (origin travel is not routed by this guide)\nDate: ${travelDate || "Flexible"} · Duration: ${tripDays}\nTravellers: ${travelers} · Type: ${travelerType}\nInterests: ${interests} · Pace: ${pace}${budget ? ` · Budget preference: ${budget}` : ""}\n\nSuggested regional outline:\n${planText}${coverageNote}\n\nThis outline is a planning suggestion, not a live route check or confirmed booking. Verify current road, weather and seasonal access before travel.`);
+    setPlannedTripDays(requestedDays);
+    setPlannerMessage("");
+    const originDetails = mapOrigin && originSource === "map"
+      ? ` · ${mapOrigin.latitude.toFixed(5)}, ${mapOrigin.longitude.toFixed(5)}${mapOrigin.address ? ` · ${mapOrigin.address}` : ""}`
+      : "";
+    setTripDraft(`Trip enquiry draft\nDestination: ${destination}${destinationSlug ? `\nDestination ID: ${destinationSlug}` : "\nDestination ID: Custom request"}\nStarting from: ${resolvedStartLocation || "Not specified"}${originDetails} (origin travel and service availability are not confirmed by this guide)\nDate: ${travelDate || "Flexible"} · Duration: ${tripDays}${isDurationRange ? ` · Exact duration: ${requestedDays} days` : ""}\nTravellers: ${travelers} · Type: ${travelerType}\nInterests: ${interests} · Pace: ${pace}${budget ? ` · Budget preference: ${budget}` : ""}\n\nSuggested regional outline:\n${planText}${coverageNote}\n\nThis outline is a planning suggestion, not a live route check or confirmed booking. Verify current road, weather and seasonal access before travel.`);
   }
 
   async function copyTripDraft() {
@@ -157,7 +286,7 @@ export default function Home() {
 
   async function submitEnquiry() {
     if (!tripDraft || isEnquirySubmitting || enquirySubmitted) return;
-    if (!destination.trim() || !contactName.trim() || !contactEmail.trim() || !contactConsent) {
+    if (!destination.trim() || plannedTripDays === null || !contactName.trim() || !contactEmail.trim() || !contactConsent) {
       setEnquiryMessage("Please enter your destination, name and email, and agree to the enquiry notice.");
       return;
     }
@@ -179,8 +308,12 @@ export default function Home() {
           requestedDestination: destination,
           travelDate,
           travellerCount: travelers,
-          startLocation,
-          tripDays: Number.parseInt(tripDays, 10),
+          startLocation: startLocation === "__other__" ? customStartLocation.trim() : startLocation,
+          startLocationAddress: originSource === "map" ? mapOrigin?.address ?? null : null,
+          startLocationLatitude: originSource === "map" ? mapOrigin?.latitude ?? null : null,
+          startLocationLongitude: originSource === "map" ? mapOrigin?.longitude ?? null : null,
+          startLocationSource: originSource,
+          tripDays: plannedTripDays,
           travellerType: travelerType,
           interests,
           travelPace: pace,
@@ -303,10 +436,17 @@ export default function Home() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="rounded-xl border p-3">
-              <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> DESTINATION</span>
-              <input value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Where to?" className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
-            </label>
+            <div className="relative rounded-xl border p-3 focus-within:border-[#1f6b57]/50">
+              <label htmlFor="journey-destination" className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> DESTINATION <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-[#1f6b57]">Required</span></label>
+              <JourneySearchSelect
+                id="journey-destination"
+                label="Destination"
+                value={destinationSlug || destination}
+                options={journeyDestinationOptions}
+                placeholder="Where do you want to go?"
+                onChange={handleDestinationSelection}
+              />
+            </div>
             <label className="rounded-xl border p-3">
               <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><CalendarDays size={15} /> TRAVEL DATE</span>
               <input type="date" value={travelDate} onChange={(e) => setTravelDate(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
@@ -317,14 +457,102 @@ export default function Home() {
                 <option>1 Traveler</option><option>2 Travelers</option><option>3 Travelers</option><option>4 Travelers</option><option>5+ Travelers</option>
               </select>
             </label>
-            <label className="rounded-xl border p-3">
-              <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> STARTING FROM</span>
-              <input value={startLocation} onChange={(e) => setStartLocation(e.target.value)} placeholder="e.g. Chandigarh" className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
-            </label>
-            <label className="rounded-xl border p-3">
-              <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><CalendarDays size={15} /> TRIP LENGTH</span>
-              <select value={tripDays} onChange={(e) => setTripDays(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>1 day</option><option>2 days</option><option>3 days</option><option>4 days</option><option>5 days</option><option>6 days</option><option>7 days</option></select>
-            </label>
+            <div className="relative rounded-xl border p-3 focus-within:border-[#1f6b57]/50">
+              <label htmlFor="journey-origin" className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> STARTING FROM <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-slate-400">Optional</span></label>
+              <JourneySearchSelect
+                id="journey-origin"
+                label="Starting location"
+                value={startLocation}
+                options={startingLocationOptions}
+                placeholder="Search a city or town"
+                onChange={handleStartingLocationSelection}
+                allowCustom
+                otherOption
+                emptyMessage="No suggested city found. You can use your own starting point."
+              />
+              {startLocation === "__other__" && (
+                <input
+                  aria-label="Enter another starting city or town"
+                  value={customStartLocation}
+                  onChange={(event) => {
+                    setCustomStartLocation(event.target.value);
+                    setOriginSource(event.target.value.trim() ? "dropdown" : null);
+                    setMapOrigin(null);
+                    setTripDraft(null);
+                    setPlannedTripDays(null);
+                    setPlannerMessage("");
+                  }}
+                  placeholder="Enter your starting city or town"
+                  maxLength={120}
+                  className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b57]/40"
+                />
+              )}
+              <p className="mt-2 text-[11px] leading-4 text-slate-400">A location choice does not confirm taxi or transport availability.</p>
+              <button
+                type="button"
+                onClick={() => setIsMapOpen(true)}
+                className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#1f6b57]/25 px-3 py-2 text-xs font-bold text-[#1f6b57] hover:bg-[#f3f7f3] focus-visible:outline-2 focus-visible:outline-[#1f6b57]"
+              >
+                <MapIcon size={15} /> Choose on Map
+              </button>
+              {isMapOpen && (
+                <StartingLocationMapModal
+                  knownLocations={startingLocationOptions.map((place): JourneyMapKnownLocation => ({
+                    name: place.label,
+                    detail: place.detail ?? "",
+                    latitude: place.latitude,
+                    longitude: place.longitude,
+                  }))}
+                  initialLocation={mapOrigin}
+                  onConfirm={confirmMapOrigin}
+                  onClose={() => setIsMapOpen(false)}
+                />
+              )}
+              {mapOrigin && <p className="mt-2 break-words text-[11px] leading-4 text-slate-500">Map pin: {mapOrigin.latitude.toFixed(5)}, {mapOrigin.longitude.toFixed(5)}{mapOrigin.address ? ` · ${mapOrigin.address}` : ""}</p>}
+            </div>
+            <div className="rounded-xl border p-3 focus-within:border-[#1f6b57]/50">
+              <label htmlFor="journey-trip-length" className="flex items-center gap-2 text-xs font-bold text-slate-500"><CalendarDays size={15} /> TRIP LENGTH <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-[#1f6b57]">Required</span></label>
+              <select
+                id="journey-trip-length"
+                value={tripDays}
+                onChange={(event) => {
+                  setTripDays(event.target.value);
+                  setExactTripDays("");
+                  setTripDraft(null);
+                  setPlannedTripDays(null);
+                  setPlannerMessage("");
+                }}
+                className="mt-2 w-full rounded-md bg-transparent text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b57]/40"
+              >
+                {tripDurationOptions.map((duration) => <option key={duration}>{duration}</option>)}
+              </select>
+              {(tripDays.includes("–") || tripDays === "30+ days") && (
+                <div className="mt-3">
+                  <label htmlFor="exact-trip-days" className="block text-[11px] font-bold text-slate-500">
+                    Enter exact days {tripDays === "16–20 days" ? "(16–20)" : tripDays === "21–30 days" ? "(21–30)" : "(31 or more)"}
+                  </label>
+                  <input
+                    id="exact-trip-days"
+                    type="number"
+                    min={tripDays === "16–20 days" ? 16 : tripDays === "21–30 days" ? 21 : 31}
+                    max={tripDays === "16–20 days" ? 20 : tripDays === "21–30 days" ? 30 : 365}
+                    step={1}
+                    inputMode="numeric"
+                    value={exactTripDays}
+                    required
+                    onChange={(event) => {
+                      setExactTripDays(event.target.value);
+                      setTripDraft(null);
+                      setPlannedTripDays(null);
+                      setPlannerMessage("");
+                    }}
+                    placeholder="e.g. 18"
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b57]/40"
+                  />
+                  <p className="mt-1 text-[11px] leading-4 text-slate-400">We need an exact number to prepare your outline and enquiry.</p>
+                </div>
+              )}
+            </div>
             <label className="rounded-xl border p-3">
               <span className="text-xs font-bold text-slate-500">INTERESTS</span>
               <select value={interests} onChange={(e) => setInterests(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>Nature and culture</option><option>Trekking and outdoors</option><option>Heritage and temples</option><option>Food and local life</option></select>
@@ -341,10 +569,11 @@ export default function Home() {
               <span className="text-xs font-bold text-slate-500">BUDGET (OPTIONAL)</span>
               <input value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="Preference only" className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
             </label>
-            <button onClick={showTripDraft} className="flex min-h-16 items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-5 py-4 font-bold text-white hover:bg-[#174f40]">
+            <button type="button" onClick={showTripDraft} className="flex min-h-16 items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-5 py-4 font-bold text-white hover:bg-[#174f40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f6b57]">
               <Search size={19} /> Search Trips
             </button>
           </div>
+          {plannerMessage && <p role="status" aria-live="polite" className="mt-4 rounded-lg bg-[#fff8e8] px-3 py-2 text-sm text-[#805b13]">{plannerMessage}</p>}
           <p className="mt-4 text-xs text-slate-400">Create a suggested outline, then share it as an enquiry. This is not a confirmed booking.</p>
           {tripDraft && (
             <div className="mt-6 rounded-2xl border border-slate-200 bg-[#f7f8f5] p-5 sm:p-6" aria-live="polite">

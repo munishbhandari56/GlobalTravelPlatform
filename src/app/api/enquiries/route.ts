@@ -16,6 +16,10 @@ type EnquiryInput = {
   travelDate?: unknown;
   travellerCount?: unknown;
   startLocation?: unknown;
+  startLocationAddress?: unknown;
+  startLocationLatitude?: unknown;
+  startLocationLongitude?: unknown;
+  startLocationSource?: unknown;
   tripDays?: unknown;
   travellerType?: unknown;
   interests?: unknown;
@@ -70,10 +74,15 @@ export async function POST(request: Request) {
   const contactPhone = input.contactPhone === "" || input.contactPhone == null ? null : cleanText(input.contactPhone, 32);
   const requestedDestination = cleanText(input.requestedDestination, 160);
   const startLocation = input.startLocation === "" || input.startLocation == null ? null : cleanText(input.startLocation, 120);
+  const startLocationAddress = input.startLocationAddress === "" || input.startLocationAddress == null ? null : cleanText(input.startLocationAddress, 500);
+  const startLocationLatitude = input.startLocationLatitude == null ? null : typeof input.startLocationLatitude === "number" && Number.isFinite(input.startLocationLatitude) && input.startLocationLatitude >= -90 && input.startLocationLatitude <= 90 ? input.startLocationLatitude : false;
+  const startLocationLongitude = input.startLocationLongitude == null ? null : typeof input.startLocationLongitude === "number" && Number.isFinite(input.startLocationLongitude) && input.startLocationLongitude >= -180 && input.startLocationLongitude <= 180 ? input.startLocationLongitude : false;
+  const startLocationSource = input.startLocationSource == null || input.startLocationSource === "" ? null : input.startLocationSource === "dropdown" || input.startLocationSource === "map" ? input.startLocationSource : false;
+  const hasMapCoordinates = startLocationLatitude !== null || startLocationLongitude !== null;
   const budgetPreference = input.budgetPreference === "" || input.budgetPreference == null ? null : cleanText(input.budgetPreference, 200);
   const itineraryDraft = typeof input.itineraryDraft === "string" ? input.itineraryDraft.replace(/\u0000/g, "").trim() : "";
   const travelDate = validTravelDate(input.travelDate);
-  const tripDays = typeof input.tripDays === "number" && Number.isInteger(input.tripDays) && input.tripDays >= 1 && input.tripDays <= 60 ? input.tripDays : null;
+  const tripDays = typeof input.tripDays === "number" && Number.isInteger(input.tripDays) && input.tripDays >= 1 && input.tripDays <= 365 ? input.tripDays : null;
   const travellerCount = typeof input.travellerCount === "string" && allowedTravellerCounts.has(input.travellerCount) ? input.travellerCount : null;
   const travellerType = typeof input.travellerType === "string" && allowedTravellerTypes.has(input.travellerType) ? input.travellerType : null;
   const travelPace = typeof input.travelPace === "string" && allowedPaces.has(input.travelPace) ? input.travelPace : null;
@@ -84,6 +93,10 @@ export async function POST(request: Request) {
     !idempotencyKey || !contactName || !contactEmail || !emailPattern.test(contactEmail)
     || (input.contactPhone != null && input.contactPhone !== "" && !contactPhone)
     || !requestedDestination || (input.startLocation != null && input.startLocation !== "" && !startLocation)
+    || (input.startLocationAddress != null && input.startLocationAddress !== "" && !startLocationAddress)
+    || startLocationLatitude === false || startLocationLongitude === false || startLocationSource === false
+    || (hasMapCoordinates && (startLocationLatitude === null || startLocationLongitude === null || startLocationSource !== "map" || !startLocation))
+    || (startLocationSource === "map" && !hasMapCoordinates)
     || (input.budgetPreference != null && input.budgetPreference !== "" && !budgetPreference)
     || !itineraryDraft || itineraryDraft.length > 12_000 || travelDate === false || !tripDays
     || !travellerCount || !travellerType || !travelPace || !interests || input.consent !== true
@@ -106,6 +119,10 @@ export async function POST(request: Request) {
       travel_date: travelDate,
       traveller_count: travellerCount,
       start_location: startLocation,
+      start_location_address: startLocationAddress,
+      start_location_latitude: startLocationLatitude,
+      start_location_longitude: startLocationLongitude,
+      start_location_source: startLocationSource,
       trip_days: tripDays,
       traveller_type: travellerType,
       interests,
@@ -159,6 +176,11 @@ export async function POST(request: Request) {
     `Destination: ${requestedDestination}`,
     `Travel date: ${travelDate ?? "Flexible"}`,
     `Starting from: ${startLocation ?? "Not specified"}`,
+    ...(startLocationSource === "map" ? [
+      `Starting location address: ${startLocationAddress ?? "Not available"}`,
+      `Starting location coordinates: ${startLocationLatitude}, ${startLocationLongitude}`,
+    ] : []),
+    ...(startLocationSource ? [`Starting location selected via: ${startLocationSource}`] : []),
     `Trip length: ${tripDays} day(s) · Travellers: ${travellerCount} · Type: ${travellerType}`,
     `Interests: ${interests} · Pace: ${travelPace} · Budget: ${budgetPreference ?? "Not specified"}`,
     "",
