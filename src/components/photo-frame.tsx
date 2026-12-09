@@ -48,7 +48,7 @@ export function PhotoFrame({
 
   return (
     <div className="min-w-0">
-      <div className={"relative overflow-hidden bg-[#e8eee9] " + className}>
+      <div className={"relative overflow-hidden bg-sage " + className}>
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -56,10 +56,10 @@ export function PhotoFrame({
             fill
             priority={priority}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 1100px"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
           />
         ) : (
-          <div className="flex h-full min-h-48 flex-col items-center justify-center gap-3 px-6 text-center text-[#456354]" role="img" aria-label={"Photograph needed: " + alt}>
+          <div className="flex h-full min-h-48 flex-col items-center justify-center gap-3 px-6 text-center text-forest" role="img" aria-label={"Photograph needed: " + alt}>
             <Mountain size={28} aria-hidden="true" />
             <span className="max-w-sm text-sm font-semibold">{photo?.missingReason ?? "A verified photograph for " + alt + " is still needed."}</span>
           </div>

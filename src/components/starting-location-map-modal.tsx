@@ -122,7 +122,7 @@ export function StartingLocationMapModal({ knownLocations, initialLocation, onCo
           draggable: true,
           icon: leaflet.divIcon({
             className: "journey-map-marker",
-            html: "<span style=\"display:block;width:24px;height:24px;border:3px solid #fff;border-radius:50% 50% 50% 0;background:#1f6b57;box-shadow:0 2px 8px rgb(15 23 42 / 35%);transform:rotate(-45deg)\"></span>",
+            html: "<span style=\"display:block;width:24px;height:24px;border:3px solid #fff;border-radius:50% 50% 50% 0;background:#145a43;box-shadow:0 2px 8px rgb(15 23 42 / 35%);transform:rotate(-45deg)\"></span>",
             iconSize: [28, 36],
             iconAnchor: [14, 34],
           }),
@@ -250,21 +250,21 @@ export function StartingLocationMapModal({ knownLocations, initialLocation, onCo
       <div className="flex max-h-[94dvh] flex-col">
         <header className="flex items-start justify-between gap-4 border-b border-slate-100 px-4 py-4 sm:px-6">
           <div>
-            <h2 id="starting-map-title" className="text-lg font-extrabold text-[#12304a] sm:text-xl">Choose a starting point</h2>
+            <h2 id="starting-map-title" className="text-lg font-extrabold text-ink sm:text-xl">Choose a starting point</h2>
             <p id="starting-map-description" className="mt-1 text-sm text-slate-500">Search for a place or click the map, then drag the pin to adjust it.</p>
           </div>
-          <button type="button" aria-label="Cancel map selection" onClick={onClose} className="rounded-full p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[#1f6b57]"><X size={20} /></button>
+          <button type="button" aria-label="Cancel map selection" onClick={onClose} className="rounded-full p-2 text-slate-500 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-forest"><X size={20} /></button>
         </header>
 
         <div className="grid min-h-0 gap-4 overflow-y-auto p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="min-w-0">
             <form onSubmit={searchPlaces} className="flex gap-2">
               <label className="sr-only" htmlFor="journey-map-search">Search for a place</label>
-              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200 px-3 focus-within:border-[#1f6b57]/60 focus-within:ring-2 focus-within:ring-[#1f6b57]/15">
+              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200 px-3 focus-within:border-forest/60 focus-within:ring-2 focus-within:ring-forest/15">
                 <Search aria-hidden="true" size={17} className="shrink-0 text-slate-400" />
                 <input id="journey-map-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="City, hotel, station, airport…" autoComplete="off" className="min-w-0 flex-1 py-3 text-sm outline-none" />
               </div>
-              <button type="submit" disabled={isSearching} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-4 text-sm font-bold text-white hover:bg-[#174f40] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f6b57]">
+              <button type="submit" disabled={isSearching} className="button-primary text-sm disabled:opacity-60">
                 {isSearching ? <LoaderCircle size={16} className="animate-spin" /> : <Search size={16} />}<span className="hidden sm:inline">Search</span>
               </button>
             </form>
@@ -272,19 +272,19 @@ export function StartingLocationMapModal({ knownLocations, initialLocation, onCo
             {results.length > 1 && (
               <div role="listbox" aria-label="Place search results" className="mt-2 max-h-32 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
                 {results.map((result, index) => (
-                  <button key={`${result.latitude}-${result.longitude}-${index}`} type="button" role="option" aria-selected={selected.latitude === result.latitude && selected.longitude === result.longitude} onClick={() => { updateSelection(result); mapRef.current?.setZoom(13); }} className="block w-full rounded-lg px-3 py-2 text-left hover:bg-[#f3f7f3] focus-visible:outline-2 focus-visible:outline-[#1f6b57]">
-                    <span className="block text-sm font-bold text-[#12304a]">{result.name}</span><span className="block truncate text-xs text-slate-500">{result.address}</span>
+                  <button key={`${result.latitude}-${result.longitude}-${index}`} type="button" role="option" aria-selected={selected.latitude === result.latitude && selected.longitude === result.longitude} onClick={() => { updateSelection(result); mapRef.current?.setZoom(13); }} className="block w-full rounded-lg px-3 py-2 text-left hover:bg-sage-pale focus-visible:outline-2 focus-visible:outline-forest">
+                    <span className="block text-sm font-bold text-ink">{result.name}</span><span className="block truncate text-xs text-slate-500">{result.address}</span>
                   </button>
                 ))}
               </div>
             )}
 
-            <div className="relative mt-3 h-[min(48dvh,430px)] min-h-[260px] overflow-hidden rounded-xl border border-slate-200 bg-[#e8eee9] sm:min-h-[320px]">
+            <div className="relative mt-3 h-[min(48dvh,430px)] min-h-[260px] overflow-hidden rounded-xl border border-slate-200 bg-sage sm:min-h-[320px]">
               <div ref={mapElementRef} aria-label="Interactive map. Click to pin a starting location; drag the marker to adjust." className="absolute inset-0 z-0" />
               {!mapError && (
                 <div className="absolute right-3 top-3 z-[500] flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-md">
-                  <button type="button" aria-label="Zoom in" onClick={() => mapRef.current?.zoomIn()} className="grid size-10 place-items-center text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-[#1f6b57]"><Plus size={18} /></button>
-                  <button type="button" aria-label="Zoom out" onClick={() => mapRef.current?.zoomOut()} className="grid size-10 place-items-center border-t border-slate-100 text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-[#1f6b57]"><Minus size={18} /></button>
+                  <button type="button" aria-label="Zoom in" onClick={() => mapRef.current?.zoomIn()} className="grid size-10 place-items-center text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-forest"><Plus size={18} /></button>
+                  <button type="button" aria-label="Zoom out" onClick={() => mapRef.current?.zoomOut()} className="grid size-10 place-items-center border-t border-slate-100 text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-forest"><Minus size={18} /></button>
                 </div>
               )}
               {mapError && <p role="alert" className="absolute inset-x-4 top-1/2 z-10 -translate-y-1/2 rounded-xl bg-white/95 p-4 text-center text-sm text-slate-600 shadow">{mapError}</p>}
@@ -294,7 +294,7 @@ export function StartingLocationMapModal({ knownLocations, initialLocation, onCo
           </div>
 
           <aside className="flex flex-col gap-4">
-            <button type="button" onClick={useCurrentLocation} disabled={isLocating} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#1f6b57]/25 px-3 py-2 text-sm font-bold text-[#1f6b57] hover:bg-[#f3f7f3] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[#1f6b57]">
+            <button type="button" onClick={useCurrentLocation} disabled={isLocating} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-forest/25 px-3 py-2 text-sm font-bold text-forest hover:bg-sage-pale disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-forest">
               {isLocating ? <LoaderCircle size={16} className="animate-spin" /> : <Crosshair size={16} />} Use my current location
             </button>
             <div>
@@ -306,16 +306,16 @@ export function StartingLocationMapModal({ knownLocations, initialLocation, onCo
                     setResults([]);
                     updateSelection(result);
                     mapRef.current?.setZoom(12);
-                  }} className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-[#1f6b57]/40 hover:bg-[#f3f7f3] focus-visible:outline-2 focus-visible:outline-[#1f6b57] lg:w-full lg:rounded-lg lg:text-left">{place.name}</button>
+                  }} className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-forest/40 hover:bg-sage-pale focus-visible:outline-2 focus-visible:outline-forest lg:w-full lg:rounded-lg lg:text-left">{place.name}</button>
                 ))}
               </div>
             </div>
 
-            <div aria-live="polite" className="rounded-xl bg-[#f7f8f5] p-4">
+            <div aria-live="polite" className="rounded-xl bg-ivory p-4">
               <div className="flex items-start gap-2">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-[#1f6b57]" />
+                <MapPin size={18} className="mt-0.5 shrink-0 text-forest" />
                 <div className="min-w-0">
-                  <h3 className="break-words text-sm font-extrabold text-[#12304a]">{selected.name}</h3>
+                  <h3 className="break-words text-sm font-extrabold text-ink">{selected.name}</h3>
                   {selected.address && <p className="mt-1 break-words text-xs leading-5 text-slate-500">{selected.address}</p>}
                   {isResolvingAddress && <p className="mt-1 text-xs text-slate-400">Looking up address…</p>}
                   <p className="mt-2 font-mono text-[11px] text-slate-500">{formatCoordinates(selected.latitude, selected.longitude)}</p>
@@ -328,8 +328,8 @@ export function StartingLocationMapModal({ knownLocations, initialLocation, onCo
         </div>
 
         <footer className="flex flex-col-reverse gap-2 border-t border-slate-100 px-4 py-4 sm:flex-row sm:justify-end sm:px-6">
-          <button type="button" onClick={onClose} className="min-h-11 rounded-xl border border-slate-200 px-5 py-2 text-sm font-bold text-slate-600 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-[#1f6b57]">Cancel</button>
-          <button type="button" onClick={confirmSelection} disabled={Boolean(mapError)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-5 py-2 text-sm font-bold text-white hover:bg-[#174f40] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f6b57]"><MapPin size={16} /> Use this starting point</button>
+          <button type="button" onClick={onClose} className="min-h-11 rounded-xl border border-slate-200 px-5 py-2 text-sm font-bold text-slate-600 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-forest">Cancel</button>
+          <button type="button" onClick={confirmSelection} disabled={Boolean(mapError)} className="button-primary text-sm"><MapPin size={16} /> Use this starting point</button>
         </footer>
       </div>
     </dialog>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
+import { RevealObserver } from "@/components/reveal-observer";
 
 const geistSans = localFont({
   src: "./fonts/geist-latin.woff2",
@@ -18,8 +19,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Himalayan Trails | Himachal Pradesh Travel Planning",
-  description: "Explore Himachal Pradesh destinations, nearby attractions, practical itineraries and travel guidance with Himalayan Trails.",
+  title: "GlobalTravelPlatform | Himalayan Travel Planning",
+  description: "Thoughtfully planned journeys through Himachal Pradesh.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">{children}<RevealObserver /></body>
     </html>
   );
 }

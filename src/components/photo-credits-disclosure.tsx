@@ -46,7 +46,7 @@ export function PhotoCreditsDisclosure({
       aria-label={"Photo credits for " + destinationName}
       className={"text-xs text-slate-600 " + className}
     >
-      <summary className="flex min-h-8 cursor-pointer list-none items-center justify-end gap-1.5 rounded-md px-1.5 py-1 font-semibold text-[#1f6b57] underline-offset-2 transition hover:text-[#12304a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f6b57] [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-8 cursor-pointer list-none items-center justify-end gap-1.5 rounded-md px-1.5 py-1 font-semibold text-forest underline-offset-2 transition hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest [&::-webkit-details-marker]:hidden">
         <span aria-hidden="true">ⓘ</span>
         <span>Photo Credits</span>
       </summary>
@@ -54,25 +54,25 @@ export function PhotoCreditsDisclosure({
       <div className="mt-2 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm">
         <dl className="space-y-2">
           <div>
-            <dt className="font-bold text-[#12304a]">Creator</dt>
+            <dt className="font-bold text-ink">Creator</dt>
             <dd>{photo?.photographer || "Not recorded"}</dd>
           </div>
           <div>
-            <dt className="font-bold text-[#12304a]">Original source</dt>
+            <dt className="font-bold text-ink">Original source</dt>
             <dd>
               {sourceUrl ? (
-                <a href={sourceUrl} target="_blank" rel="noreferrer" className="break-words text-[#1f6b57] underline underline-offset-2">
+                <a href={sourceUrl} target="_blank" rel="noreferrer" className="break-words text-forest underline underline-offset-2">
                   View original source
                 </a>
               ) : "Not recorded"}
             </dd>
           </div>
           <div>
-            <dt className="font-bold text-[#12304a]">Licence</dt>
+            <dt className="font-bold text-ink">Licence</dt>
             <dd>
               {photo?.license ? (
                 licenceUrl ? (
-                  <a href={licenceUrl} target="_blank" rel="noreferrer" className="text-[#1f6b57] underline underline-offset-2">
+                  <a href={licenceUrl} target="_blank" rel="noreferrer" className="text-forest underline underline-offset-2">
                     {photo.license}
                   </a>
                 ) : photo.license
@@ -81,19 +81,19 @@ export function PhotoCreditsDisclosure({
           </div>
           {photo?.license?.startsWith("CC BY") && (
             <div>
-              <dt className="font-bold text-[#12304a]">Attribution terms</dt>
+              <dt className="font-bold text-ink">Attribution terms</dt>
               <dd>{isShareAlike ? "Attribution is required; ShareAlike applies to adaptations." : "Attribution is required under this licence."}</dd>
             </div>
           )}
           {isWebpImage(photo?.imageUrl) && (
             <div>
-              <dt className="font-bold text-[#12304a]">Changes</dt>
+              <dt className="font-bold text-ink">Changes</dt>
               <dd>Resized and converted to WebP.</dd>
             </div>
           )}
           {photo?.license === "Public domain" && photo.credit?.startsWith("No attribution is required") && (
             <div>
-              <dt className="font-bold text-[#12304a]">Source note</dt>
+              <dt className="font-bold text-ink">Source note</dt>
               <dd className="text-slate-500">{photo.credit}</dd>
             </div>
           )}

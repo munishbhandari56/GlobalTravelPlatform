@@ -1,28 +1,158 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --brand-forest: #145a43;
+  --brand-forest-deep: #104633;
+  --brand-forest-night: #102d28;
+  --brand-gold: #d6ae55;
+  --brand-ivory: #f8f6ef;
+  --brand-ink: #263238;
+  --brand-ink-soft: #39464d;
+  --brand-sage: #e9f0e9;
+  --brand-sage-pale: #f0f4ef;
+  --brand-sage-strong: #789b61;
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-forest: var(--brand-forest);
+  --color-forest-dark: var(--brand-forest-deep);
+  --color-forest-night: var(--brand-forest-night);
+  --color-gold: var(--brand-gold);
+  --color-ivory: var(--brand-ivory);
+  --color-ink: var(--brand-ink);
+  --color-ink-soft: var(--brand-ink-soft);
+  --color-sage: var(--brand-sage);
+  --color-sage-pale: var(--brand-sage-pale);
+  --color-sage-strong: var(--brand-sage-strong);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button[class*="transition"],
+a[class*="transition"],
+[role="button"][class*="transition"] {
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.button-primary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  background: var(--brand-forest);
+  padding: 0.75rem 1.25rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  box-shadow: 0 5px 16px rgb(20 90 67 / 16%);
+  transition: transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.button-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--brand-forest-deep);
+  box-shadow: 0 8px 22px rgb(20 90 67 / 20%);
+}
+
+.button-primary:focus-visible {
+  outline: 2px solid var(--brand-forest);
+  outline-offset: 3px;
+}
+
+.button-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.soft-popover {
+  transform-origin: top center;
+  animation: soft-popover-in 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes soft-popover-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+[data-reveal-pending] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal-pending],
+[data-reveal-visible] {
+  transition: opacity 480ms ease, transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-reveal-visible] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal-pending],
+  [data-reveal-visible] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-background-slideshow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--brand-ink);
+  pointer-events: none;
+}
+
+.hero-background-slide {
+  position: absolute;
+  inset: -1%;
+  background-color: var(--brand-ink);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-background-slide {
+    transform: none;
+    will-change: auto;
+  }
 }
 
 .journey-map-marker {
@@ -36,7 +166,7 @@ body {
   height: 24px;
   border: 3px solid white;
   border-radius: 50% 50% 50% 0;
-  background: #1f6b57;
+  background: var(--brand-forest);
   box-shadow: 0 2px 8px rgb(15 23 42 / 35%);
   transform: rotate(-45deg);
 }

@@ -8,11 +8,14 @@ import { destinations as destinationGuides, photoCredits } from "@/data/destinat
 import { primaryDestinationSlugs, getPrimaryDestinationBySlug } from "@/data/primary-destinations";
 import { getDestinationGroupForSlug } from "@/data/destination-groups";
 import { PhotoCreditsDisclosure } from "@/components/photo-credits-disclosure";
+import { HeroBackgroundSlideshow } from "@/components/hero-background-slideshow";
 import { JourneySearchSelect, type JourneyOption } from "@/components/journey-search-select";
 import { StartingLocationMapModal, type JourneyMapLocation, type JourneyMapKnownLocation } from "@/components/starting-location-map-modal";
+import { JourneyDateRangePicker } from "@/components/journey-date-range-picker";
+import { JourneyTravelerPicker } from "@/components/journey-traveler-picker";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { regionGuides } from "@/data/region-guides";
 import {
-  Search,
   MapPin,
   CalendarDays,
   Users,
@@ -23,11 +26,14 @@ import {
   Map as MapIcon,
   MessageCircle,
   ArrowRight,
-  Menu,
-  Globe,
   Sparkles,
   Copy,
   Send,
+  ChevronDown,
+  Leaf,
+  Gauge,
+  Wallet,
+  Award,
 } from "lucide-react";
 
 const destinations = [
@@ -90,6 +96,11 @@ const tripDurationOptions = [
   "30+ days",
 ];
 
+function totalTravelerLabel(total: number) {
+  if (total >= 5) return "5+ Travelers";
+  return `${total} ${total === 1 ? "Traveler" : "Travelers"}`;
+}
+
 function findJourneyDestination(value: string) {
   const normalized = value.trim().toLocaleLowerCase();
   return journeyDestinationOptions.find((option) =>
@@ -127,7 +138,11 @@ export default function Home() {
   const [destination, setDestination] = useState("");
   const [destinationSlug, setDestinationSlug] = useState("");
   const [travelDate, setTravelDate] = useState("");
-  const [travelers, setTravelers] = useState("2 Travelers");
+  const [travelEndDate, setTravelEndDate] = useState("");
+  const [adultCount, setAdultCount] = useState(2);
+  const [childCount, setChildCount] = useState(0);
+  const [roomCount, setRoomCount] = useState(1);
+  const [hotelCategory, setHotelCategory] = useState("");
   const [startLocation, setStartLocation] = useState("");
   const [customStartLocation, setCustomStartLocation] = useState("");
   const [originSource, setOriginSource] = useState<"dropdown" | "map" | null>(null);
@@ -140,7 +155,6 @@ export default function Home() {
   const [pace, setPace] = useState("Balanced");
   const [travelerType, setTravelerType] = useState("Family");
   const [budget, setBudget] = useState("");
-  const [mobileMenu, setMobileMenu] = useState(false);
   const [tripDraft, setTripDraft] = useState<string | null>(null);
   const [copiedDraft, setCopiedDraft] = useState(false);
   const [contactName, setContactName] = useState("");
@@ -153,6 +167,22 @@ export default function Home() {
   const [submissionKey, setSubmissionKey] = useState<string | null>(null);
   const [companyWebsite, setCompanyWebsite] = useState("");
   const [plannerMessage, setPlannerMessage] = useState("");
+
+  function handleTravelDateRange(start: string, end: string) {
+    setTravelDate(start);
+    setTravelEndDate(end);
+    setTripDraft(null);
+    setPlannedTripDays(null);
+    setPlannerMessage("");
+    if (!start || !end) return;
+    const [sy, sm, sd] = start.split("-").map(Number);
+    const [ey, em, ed] = end.split("-").map(Number);
+    const days = Math.round((new Date(ey, em - 1, ed).getTime() - new Date(sy, sm - 1, sd).getTime()) / 86400000) + 1;
+    if (days <= 15) { setTripDays(`${days} ${days === 1 ? "day" : "days"}`); setExactTripDays(""); }
+    else if (days <= 20) { setTripDays("16–20 days"); setExactTripDays(String(days)); }
+    else if (days <= 30) { setTripDays("21–30 days"); setExactTripDays(String(days)); }
+    else { setTripDays("30+ days"); setExactTripDays(String(days)); }
+  }
 
   useEffect(() => {
     let active = true;
@@ -275,7 +305,13 @@ export default function Home() {
     const originDetails = mapOrigin && originSource === "map"
       ? ` · ${mapOrigin.latitude.toFixed(5)}, ${mapOrigin.longitude.toFixed(5)}${mapOrigin.address ? ` · ${mapOrigin.address}` : ""}`
       : "";
-    setTripDraft(`Trip enquiry draft\nDestination: ${destination}${destinationSlug ? `\nDestination ID: ${destinationSlug}` : "\nDestination ID: Custom request"}\nStarting from: ${resolvedStartLocation || "Not specified"}${originDetails} (origin travel and service availability are not confirmed by this guide)\nDate: ${travelDate || "Flexible"} · Duration: ${tripDays}${isDurationRange ? ` · Exact duration: ${requestedDays} days` : ""}\nTravellers: ${travelers} · Type: ${travelerType}\nInterests: ${interests} · Pace: ${pace}${budget ? ` · Budget preference: ${budget}` : ""}\n\nSuggested regional outline:\n${planText}${coverageNote}\n\nThis outline is a planning suggestion, not a live route check or confirmed booking. Verify current road, weather and seasonal access before travel.`);
+    const dateLabel = (value: string) => {
+      if (!value) return "Flexible";
+      const [year, month, day] = value.split("-").map(Number);
+      return new Intl.DateTimeFormat("en", { weekday: "short", day: "2-digit", month: "short" }).format(new Date(year, month - 1, day));
+    };
+    const totalTravelers = adultCount + childCount;
+    setTripDraft(`Trip enquiry draft\nDestination: ${destination}${destinationSlug ? `\nDestination ID: ${destinationSlug}` : "\nDestination ID: Custom request"}\nStarting from: ${resolvedStartLocation || "Not specified"}${originDetails} (origin travel and service availability are not confirmed by this guide)\nDate: ${travelDate ? `${dateLabel(travelDate)}${travelEndDate ? ` – ${dateLabel(travelEndDate)}` : ""}` : "Flexible"} · Duration: ${tripDays}${isDurationRange ? ` · Exact duration: ${requestedDays} days` : ""}\nTravellers: ${adultCount} adults, ${childCount} children (${totalTravelers} total) · Type: ${travelerType}\nRooms: ${roomCount}${hotelCategory ? ` · Stay preference: ${hotelCategory}` : ""}\nInterests: ${interests} · Pace: ${pace}${budget ? ` · Budget preference: ${budget}` : ""}\n\nSuggested regional outline:\n${planText}${coverageNote}\n\nThis outline is a planning suggestion, not a live route check or confirmed booking. Verify current road, weather and seasonal access before travel.`);
   }
 
   async function copyTripDraft() {
@@ -307,7 +343,7 @@ export default function Home() {
           contactPhone,
           requestedDestination: destination,
           travelDate,
-          travellerCount: travelers,
+          travellerCount: totalTravelerLabel(adultCount + childCount),
           startLocation: startLocation === "__other__" ? customStartLocation.trim() : startLocation,
           startLocationAddress: originSource === "map" ? mapOrigin?.address ?? null : null,
           startLocationLatitude: originSource === "map" ? mapOrigin?.latitude ?? null : null,
@@ -344,100 +380,50 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f8f5] text-[#24313a]">
-      <header className="relative z-20 bg-white shadow-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <a href="#" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#12304a] text-white">
-              <Mountain size={25} />
-            </div>
-            <div>
-              <div className="text-xl font-extrabold tracking-tight text-[#12304a]">Himalayan Trails</div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1f6b57]">Travel Beyond Ordinary</div>
-            </div>
-          </a>
+    <main className="min-h-screen bg-ivory text-ink">
+      <SiteHeader isHome language={language} onLanguageChange={() => setLanguage(hindi ? "EN" : "HI")} />
 
-          <nav className="hidden items-center gap-7 text-sm font-semibold lg:flex">
-            <a href="#" className="text-[#1f6b57]">Home</a>
-            <a href="#destinations" className="hover:text-[#1f6b57]">Destinations</a>
-            <a href="#services" className="hover:text-[#1f6b57]">Services</a>
-            <a href="#about" className="hover:text-[#1f6b57]">About Us</a>
-            <a href="#contact" className="hover:text-[#1f6b57]">Contact</a>
-          </nav>
+      <section className="relative flex min-h-[690px] items-start overflow-hidden bg-ink pt-28 md:min-h-[720px]">
+        <HeroBackgroundSlideshow regionCode="himachal-pradesh" />
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <button onClick={() => setLanguage(hindi ? "EN" : "HI")} className="flex items-center gap-1 rounded-lg border px-3 py-2 text-sm font-semibold">
-              <Globe size={16} /> {language}
-            </button>
-            <a href="#search" className="rounded-lg bg-[#1f6b57] px-5 py-3 text-sm font-bold text-white hover:bg-[#174f40]">Plan Your Trip</a>
-          </div>
-
-          <button className="lg:hidden" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu">
-            <Menu size={25} />
-          </button>
-        </div>
-
-        {mobileMenu && (
-          <nav className="flex flex-col gap-4 border-t bg-white px-6 py-5 text-sm font-semibold lg:hidden">
-            <a href="#destinations" onClick={() => setMobileMenu(false)}>Destinations</a>
-            <a href="#services" onClick={() => setMobileMenu(false)}>Services</a>
-            <a href="#about" onClick={() => setMobileMenu(false)}>About Us</a>
-            <a href="#contact" onClick={() => setMobileMenu(false)}>Contact</a>
-            <button onClick={() => setLanguage(hindi ? "EN" : "HI")} className="text-left">Language: {language}</button>
-          </nav>
-        )}
-      </header>
-
-      <section className="relative flex min-h-[650px] items-center overflow-hidden bg-[#12304a]">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2000&q=85')] bg-cover bg-center" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#071b2d]/90 via-[#102c43]/65 to-[#102c43]/10" />
-
-        <div className="relative mx-auto w-full max-w-7xl px-5 py-24 lg:px-8">
+        <div className="relative mx-auto w-full max-w-7xl px-5 pt-2 lg:px-8">
           <div className="max-w-3xl text-white">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] backdrop-blur">
-              <Sparkles size={15} /> {hindi ? "हिमाचल प्रदेश की खोज करें" : "Discover the Himalayas"}
+            <div className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/90">
+              <Sparkles size={15} /> {hindi ? "हिमालय की आत्मा की खोज करें" : "Thoughtfully planned journeys"}
             </div>
-            <h1 className="text-5xl font-black leading-[1.08] tracking-tight md:text-7xl">
-              {hindi ? "पहाड़ बुला रहे हैं।" : "The Mountains Are Calling."}
-              <span className="mt-2 block text-[#f3bd60]">
-                {hindi ? "अपनी यात्रा शुरू करें।" : "Your Journey Starts Here."}
-              </span>
+            <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight [text-shadow:0_2px_20px_rgb(4_22_30_/_30%)] sm:text-5xl md:text-6xl">
+              {hindi ? "हिमालय की आत्मा की खोज करें" : "Discover the Soul of the"}
+              <span className="block font-serif text-gold italic">{hindi ? "हिमालय" : "Himalayas"}</span>
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/85 md:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-7 text-white/95 [text-shadow:0_1px_10px_rgb(4_22_30_/_35%)] md:text-lg">
               {hindi
-                ? "हिमाचल की खूबसूरत वादियों, शानदार होटलों और यादगार अनुभवों की खोज करें।"
-                : "Discover beautiful valleys, memorable stays and extraordinary experiences across Himachal Pradesh."}
+                ? "हिमाचल प्रदेश में सोच-समझकर बनाई गई यात्राएँ।"
+                : "Thoughtfully planned journeys through Himachal Pradesh."}
             </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a href="#search" className="rounded-xl bg-[#e6a23c] px-7 py-4 font-bold text-[#182b37] shadow-lg transition hover:-translate-y-1">
-                {hindi ? "यात्रा खोजें" : "Explore Trips"} <ArrowRight className="ml-2 inline" size={18} />
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#destinations" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-ink shadow-lg transition hover:-translate-y-0.5 hover:bg-sage-pale">
+                <MapPin size={17} /> {hindi ? "गंतव्य देखें" : "Explore Destinations"}
               </a>
-              <a href="#destinations" className="rounded-xl border border-white/60 px-7 py-4 font-bold text-white backdrop-blur hover:bg-white/10">
-                {hindi ? "स्थान देखें" : "Discover Places"}
+              <a href="#search" className="button-primary border border-gold shadow-lg">
+                <CalendarDays size={17} /> {hindi ? "अपनी यात्रा की योजना बनाएं" : "Plan Your Journey"} <ArrowRight size={16} />
               </a>
             </div>
           </div>
-        </div>
-
-        <div className="absolute bottom-6 right-8 hidden rounded-2xl border border-white/20 bg-white/10 p-5 text-white backdrop-blur-md md:block">
-          <div className="text-3xl font-black">365</div>
-          <div className="text-xs text-white/80">Days of discovery</div>
         </div>
       </section>
 
-      <section id="search" className="relative z-10 mx-auto -mt-12 max-w-6xl px-5">
-        <div className="rounded-2xl bg-white p-5 shadow-2xl md:p-7">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-extrabold text-[#12304a]">{hindi ? "अपनी यात्रा की योजना बनाएं" : "Plan Your Journey"}</h2>
-              <p className="mt-1 text-sm text-slate-500">Where would you like to go?</p>
-            </div>
-            <span className="rounded-full bg-[#eaf3ee] px-4 py-2 text-xs font-bold text-[#1f6b57]">Himachal Pradesh</span>
+      <section id="search" className="relative z-10 mx-auto -mt-56 max-w-7xl px-4 sm:-mt-64 sm:px-5 lg:-mt-72">
+        <div className="rounded-[1.65rem] border border-white/75 bg-white/85 p-4 shadow-[0_22px_70px_rgb(9_34_42_/_25%)] backdrop-blur-xl sm:p-5 lg:p-6">
+          <div className="mb-4 flex flex-wrap items-center gap-3 sm:mb-5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sage text-forest"><Compass size={23} strokeWidth={1.8} /></span>
+            <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{hindi ? "अपनी यात्रा की योजना बनाएं" : "Plan Your Journey"}</h2>
+            <span className="hidden h-7 w-px bg-slate-300 sm:block" />
+            <p className="text-sm text-slate-600">Create your perfect Himalayan trip in minutes</p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="relative rounded-xl border p-3 focus-within:border-[#1f6b57]/50">
-              <label htmlFor="journey-destination" className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> DESTINATION <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-[#1f6b57]">Required</span></label>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3 xl:grid-cols-6">
+            <div className="relative min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <label htmlFor="journey-destination" className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> DESTINATION <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-forest">Required</span></label>
               <JourneySearchSelect
                 id="journey-destination"
                 label="Destination"
@@ -447,18 +433,27 @@ export default function Home() {
                 onChange={handleDestinationSelection}
               />
             </div>
-            <label className="rounded-xl border p-3">
-              <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><CalendarDays size={15} /> TRAVEL DATE</span>
-              <input type="date" value={travelDate} onChange={(e) => setTravelDate(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
-            </label>
-            <label className="rounded-xl border p-3">
-              <span className="flex items-center gap-2 text-xs font-bold text-slate-500"><Users size={15} /> TRAVELLERS</span>
-              <select value={travelers} onChange={(e) => setTravelers(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none">
-                <option>1 Traveler</option><option>2 Travelers</option><option>3 Travelers</option><option>4 Travelers</option><option>5+ Travelers</option>
-              </select>
-            </label>
-            <div className="relative rounded-xl border p-3 focus-within:border-[#1f6b57]/50">
-              <label htmlFor="journey-origin" className="flex items-center gap-2 text-xs font-bold text-slate-500"><MapPin size={15} /> STARTING FROM <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-slate-400">Optional</span></label>
+            <div className="relative min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><CalendarDays size={14} /> TRAVEL DATE <span className="text-rose-600">*</span></span>
+              <JourneyDateRangePicker startDate={travelDate} endDate={travelEndDate} onChange={handleTravelDateRange} />
+            </div>
+            <div className="relative min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><Users size={14} /> TRAVELLERS</span>
+              <JourneyTravelerPicker adults={adultCount} children={childCount} onAdultsChange={setAdultCount} onChildrenChange={setChildCount} />
+            </div>
+            <div className="relative min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <label htmlFor="journey-origin" className="flex min-w-0 items-center gap-1.5 text-[10px] font-extrabold tracking-wide text-ink"><MapPin size={14} /> STARTING POINT <span className="font-medium text-slate-400">(OPTIONAL)</span></label>
+                <button
+                  type="button"
+                  onClick={() => setIsMapOpen(true)}
+                  aria-label="Choose starting point on map"
+                  title="Choose on Map"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-forest/20 bg-sage-pale text-forest transition hover:bg-sage focus-visible:outline-2 focus-visible:outline-forest"
+                >
+                  <MapIcon size={16} />
+                </button>
+              </div>
               <JourneySearchSelect
                 id="journey-origin"
                 label="Starting location"
@@ -484,17 +479,9 @@ export default function Home() {
                   }}
                   placeholder="Enter your starting city or town"
                   maxLength={120}
-                  className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b57]/40"
+                  className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
                 />
               )}
-              <p className="mt-2 text-[11px] leading-4 text-slate-400">A location choice does not confirm taxi or transport availability.</p>
-              <button
-                type="button"
-                onClick={() => setIsMapOpen(true)}
-                className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#1f6b57]/25 px-3 py-2 text-xs font-bold text-[#1f6b57] hover:bg-[#f3f7f3] focus-visible:outline-2 focus-visible:outline-[#1f6b57]"
-              >
-                <MapIcon size={15} /> Choose on Map
-              </button>
               {isMapOpen && (
                 <StartingLocationMapModal
                   knownLocations={startingLocationOptions.map((place): JourneyMapKnownLocation => ({
@@ -510,8 +497,19 @@ export default function Home() {
               )}
               {mapOrigin && <p className="mt-2 break-words text-[11px] leading-4 text-slate-500">Map pin: {mapOrigin.latitude.toFixed(5)}, {mapOrigin.longitude.toFixed(5)}{mapOrigin.address ? ` · ${mapOrigin.address}` : ""}</p>}
             </div>
-            <div className="rounded-xl border p-3 focus-within:border-[#1f6b57]/50">
-              <label htmlFor="journey-trip-length" className="flex items-center gap-2 text-xs font-bold text-slate-500"><CalendarDays size={15} /> TRIP LENGTH <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-[#1f6b57]">Required</span></label>
+            <label className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><Hotel size={14} /> ROOMS</span>
+              <span className="relative mt-2 block"><select value={roomCount} onChange={(event) => { setRoomCount(Number(event.target.value)); setTripDraft(null); }} className="w-full appearance-none bg-transparent pr-7 text-sm font-semibold text-ink-soft outline-none focus-visible:ring-2 focus-visible:ring-forest/40">{Array.from({ length: 6 }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1} {index === 0 ? "Room" : "Rooms"}</option>)}</select><ChevronDown size={15} aria-hidden="true" className="pointer-events-none absolute right-0 top-0.5 text-slate-500" /></span>
+            </label>
+            <label className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><Hotel size={14} /> HOTEL CATEGORY</span>
+              <span className="relative mt-2 block"><select value={hotelCategory} onChange={(event) => { setHotelCategory(event.target.value); setTripDraft(null); }} className="w-full appearance-none bg-transparent pr-7 text-sm font-semibold text-ink-soft outline-none focus-visible:ring-2 focus-visible:ring-forest/40"><option value="">Choose category</option><option>Homestay / Guesthouse</option><option>Budget</option><option>Standard</option><option>Premium</option><option>Luxury</option></select><ChevronDown size={15} aria-hidden="true" className="pointer-events-none absolute right-0 top-0.5 text-slate-500" /></span>
+            </label>
+          </div>
+
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3 xl:grid-cols-6">
+            <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <label htmlFor="journey-trip-length" className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><CalendarDays size={14} /> TRIP DURATION <span className="text-rose-600">*</span></label>
               <select
                 id="journey-trip-length"
                 value={tripDays}
@@ -522,9 +520,15 @@ export default function Home() {
                   setPlannedTripDays(null);
                   setPlannerMessage("");
                 }}
-                className="mt-2 w-full rounded-md bg-transparent text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b57]/40"
+                className="mt-1.5 w-full rounded-md bg-transparent text-sm font-semibold text-ink-soft outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
               >
-                {tripDurationOptions.map((duration) => <option key={duration}>{duration}</option>)}
+                {tripDurationOptions.map((duration) => {
+                  const exactDays = duration.match(/^(\d+) days$/)?.[1];
+                  const optionLabel = exactDays
+                    ? exactDays === "1" ? "1 Day (Day Trip)" : exactDays + " Days (" + (Number(exactDays) - 1) + " Nights)"
+                    : duration;
+                  return <option key={duration} value={duration}>{optionLabel}</option>;
+                })}
               </select>
               {(tripDays.includes("–") || tripDays === "30+ days") && (
                 <div className="mt-3">
@@ -547,46 +551,68 @@ export default function Home() {
                       setPlannerMessage("");
                     }}
                     placeholder="e.g. 18"
-                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b57]/40"
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
                   />
                   <p className="mt-1 text-[11px] leading-4 text-slate-400">We need an exact number to prepare your outline and enquiry.</p>
                 </div>
               )}
             </div>
-            <label className="rounded-xl border p-3">
-              <span className="text-xs font-bold text-slate-500">INTERESTS</span>
-              <select value={interests} onChange={(e) => setInterests(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>Nature and culture</option><option>Trekking and outdoors</option><option>Heritage and temples</option><option>Food and local life</option></select>
+            <label className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><Leaf size={14} /> INTERESTS</span>
+              <select value={interests} onChange={(e) => setInterests(e.target.value)} className="mt-1.5 w-full bg-transparent text-sm font-semibold text-ink-soft outline-none"><option>Nature and culture</option><option>Trekking and outdoors</option><option>Heritage and temples</option><option>Food and local life</option></select>
             </label>
-            <label className="rounded-xl border p-3">
-              <span className="text-xs font-bold text-slate-500">TRAVEL PACE</span>
-              <select value={pace} onChange={(e) => setPace(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>Relaxed</option><option>Balanced</option><option>Fast</option></select>
+            <label className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><Gauge size={14} /> TRAVEL PACE</span>
+              <select value={pace} onChange={(e) => setPace(e.target.value)} className="mt-1.5 w-full bg-transparent text-sm font-semibold text-ink-soft outline-none"><option>Relaxed</option><option>Balanced</option><option>Fast</option></select>
             </label>
-            <label className="rounded-xl border p-3">
-              <span className="text-xs font-bold text-slate-500">TRAVELLER TYPE</span>
-              <select value={travelerType} onChange={(e) => setTravelerType(e.target.value)} className="mt-2 w-full bg-transparent text-sm font-semibold outline-none"><option>Family</option><option>Friends</option><option>Couple</option><option>Solo</option></select>
+            <label className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><Users size={14} /> TRAVELLER TYPE</span>
+              <select value={travelerType} onChange={(e) => setTravelerType(e.target.value)} className="mt-1.5 w-full bg-transparent text-sm font-semibold text-ink-soft outline-none"><option>Family</option><option>Friends</option><option>Couple</option><option>Solo</option></select>
             </label>
-            <label className="rounded-xl border p-3">
-              <span className="text-xs font-bold text-slate-500">BUDGET (OPTIONAL)</span>
-              <input value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="Preference only" className="mt-2 w-full bg-transparent text-sm font-semibold outline-none" />
+            <label className="min-w-0 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm transition-colors hover:border-forest/35 focus-within:border-forest/55 focus-within:ring-2 focus-within:ring-forest/10">
+              <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-wide text-ink"><Wallet size={14} /> BUDGET <span className="font-medium text-slate-400">(PER PERSON)</span></span>
+              <select value={budget} onChange={(e) => setBudget(e.target.value)} className="mt-1.5 w-full bg-transparent text-sm font-semibold text-ink-soft outline-none">
+                <option value="">Select budget range</option>
+                <option>Under ₹10,000</option>
+                <option>₹10,000–₹20,000</option>
+                <option>₹20,000–₹40,000</option>
+                <option>₹40,000+</option>
+              </select>
             </label>
-            <button type="button" onClick={showTripDraft} className="flex min-h-16 items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-5 py-4 font-bold text-white hover:bg-[#174f40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f6b57]">
-              <Search size={19} /> Search Trips
+            <button type="button" onClick={showTripDraft} className="button-primary min-h-12 w-full text-sm shadow-md">
+              <Sparkles size={16} className="text-gold" /> Build My Journey <ArrowRight size={16} />
             </button>
           </div>
           {plannerMessage && <p role="status" aria-live="polite" className="mt-4 rounded-lg bg-[#fff8e8] px-3 py-2 text-sm text-[#805b13]">{plannerMessage}</p>}
-          <p className="mt-4 text-xs text-slate-400">Create a suggested outline, then share it as an enquiry. This is not a confirmed booking.</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-slate-200/70 pt-4 text-xs font-semibold text-forest sm:mt-5 sm:gap-x-7">
+            <span className="inline-flex items-center gap-2"><Mountain size={18} className="text-forest" /> Local experiences</span>
+            <span className="hidden h-5 w-px bg-slate-300 sm:block" />
+            <span className="inline-flex items-center gap-2"><CalendarDays size={17} className="text-forest" /> Flexible itineraries</span>
+            <span className="hidden h-5 w-px bg-slate-300 sm:block" />
+            <span className="inline-flex items-center gap-2"><Award size={18} className="text-forest" /> Himachal specialists</span>
+          </div>
+          <p className="mt-3 text-center text-[11px] text-slate-500">Create a suggested outline to share as an enquiry. This is not a confirmed booking or a guarantee of taxi or transport availability.</p>
           {tripDraft && (
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-[#f7f8f5] p-5 sm:p-6" aria-live="polite">
+            <div className="soft-popover mt-6 rounded-2xl border border-slate-200 bg-ivory p-5 sm:p-6" aria-live="polite">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-lg font-extrabold text-[#12304a]">Your trip outline</h3>
-                <button type="button" onClick={copyTripDraft} className="inline-flex items-center gap-2 rounded-lg border border-[#1f6b57]/25 bg-white px-3 py-2 text-sm font-bold text-[#1f6b57] hover:bg-[#eaf3ee]">
+                <h3 className="text-lg font-extrabold text-ink">Your trip outline</h3>
+                <button type="button" onClick={copyTripDraft} className="inline-flex items-center gap-2 rounded-lg border border-forest/25 bg-white px-3 py-2 text-sm font-bold text-forest hover:bg-sage">
                   <Copy size={15} /> {copiedDraft ? "Copied" : "Copy enquiry draft"}
                 </button>
               </div>
               <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-6 text-slate-600">{tripDraft}</pre>
               <div className="mt-6 border-t border-slate-200 pt-5">
-                <h4 className="font-extrabold text-[#12304a]">Send this as a travel enquiry</h4>
+                <h4 className="font-extrabold text-ink">Send this as a travel enquiry</h4>
                 <p className="mt-1 text-sm leading-6 text-slate-500">We’ll use your contact details to respond to this trip request.</p>
+                <div className="mt-5" aria-label="Enquiry progress">
+                  <div className="mb-2 flex items-center justify-between gap-3 text-[11px] font-semibold">
+                    <span className="text-forest">1. Trip outline ready</span>
+                    <span className={enquirySubmitted ? "text-forest" : "text-ink-soft"}>{enquirySubmitted ? "2. Enquiry sent" : "2. Your contact details"}</span>
+                  </div>
+                  <div role="progressbar" aria-label="Enquiry progress" aria-valuemin={1} aria-valuemax={2} aria-valuenow={enquirySubmitted ? 2 : 1} className="h-1.5 overflow-hidden rounded-full bg-sage">
+                    <div className={`h-full rounded-full bg-forest transition-[width] duration-300 ${enquirySubmitted ? "w-full" : "w-1/2"}`} />
+                  </div>
+                </div>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <label className="rounded-xl border border-slate-200 bg-white p-3">
                     <span className="text-xs font-bold text-slate-500">YOUR NAME *</span>
@@ -602,7 +628,7 @@ export default function Home() {
                   </label>
                 </div>
                 <label className="mt-4 flex items-start gap-3 text-sm leading-6 text-slate-600">
-                  <input type="checkbox" checked={contactConsent} onChange={(event) => setContactConsent(event.target.checked)} className="mt-1 accent-[#1f6b57]" required />
+                  <input type="checkbox" checked={contactConsent} onChange={(event) => setContactConsent(event.target.checked)} className="mt-1 accent-forest" required />
                   <span>I agree that my contact details and trip request may be used to respond to this enquiry.</span>
                 </label>
                 <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
@@ -610,10 +636,10 @@ export default function Home() {
                   <input id="company-website" name="companyWebsite" tabIndex={-1} autoComplete="off" value={companyWebsite} onChange={(event) => setCompanyWebsite(event.target.value)} />
                 </div>
                 <div className="mt-5 flex flex-wrap items-center gap-4">
-                  <button type="button" onClick={submitEnquiry} disabled={isEnquirySubmitting || enquirySubmitted} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1f6b57] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#174f40] disabled:cursor-not-allowed disabled:opacity-60">
+                  <button type="button" onClick={submitEnquiry} disabled={isEnquirySubmitting || enquirySubmitted} className="button-primary min-h-12 text-sm">
                     <Send size={16} /> {isEnquirySubmitting ? "Sending…" : enquirySubmitted ? "Enquiry sent" : "Send enquiry"}
                   </button>
-                  {enquiryMessage && <p role="status" aria-live="polite" className={`text-sm leading-6 ${enquirySubmitted ? "text-[#1f6b57]" : "text-slate-600"}`}>{enquiryMessage}</p>}
+                  {enquiryMessage && <p role="status" aria-live="polite" className={`text-sm leading-6 ${enquirySubmitted ? "text-forest" : "text-slate-600"}`}>{enquiryMessage}</p>}
                 </div>
               </div>
             </div>
@@ -624,30 +650,30 @@ export default function Home() {
       <section id="destinations" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b57]">Explore Himachal</p>
-            <h2 className="mt-3 text-3xl font-black text-[#12304a] md:text-4xl">Popular Destinations</h2>
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-forest">Explore Himachal</p>
+            <h2 className="mt-3 text-3xl font-black text-ink md:text-4xl">Popular Destinations</h2>
             <p className="mt-3 text-slate-500">Find the place that makes your next journey unforgettable.</p>
           </div>
-          <a href="#contact" className="font-bold text-[#1f6b57]">View all destinations <ArrowRight className="ml-1 inline" size={17} /></a>
+          <a href="#contact" className="font-bold text-forest">View all destinations <ArrowRight className="ml-1 inline" size={17} /></a>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((place) => (
-            <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
-              <Link href={`/destinations/${place.slug}`} aria-label={`Explore ${place.name} destination guide`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+            <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <Link href={`/destinations/${place.slug}`} aria-label={`Explore ${place.name} destination guide`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest">
                 <div className="relative h-56 overflow-hidden">
-                  <Image src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={place.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-110" />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#1f6b57]">{place.tag}</span>
+                  <Image src={`https://images.unsplash.com/${place.image}?auto=format&fit=crop&w=700&q=80`} alt={place.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-500 group-hover:scale-[1.04]" />
+                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-forest">{place.tag}</span>
                 </div>
               </Link>
               <PhotoCreditsDisclosure destinationName={place.name} imageAvailable className="px-4 py-1" />
-              <Link href={`/destinations/${place.slug}`} aria-label={`View ${place.name} destination details`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+              <Link href={`/destinations/${place.slug}`} aria-label={`View ${place.name} destination details`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest">
                 <div className="p-5">
-                  <h3 className="text-xl font-extrabold text-[#12304a]">{place.name}</h3>
+                  <h3 className="text-xl font-extrabold text-ink">{place.name}</h3>
                   <p className="mt-2 flex items-center gap-1 text-sm text-slate-500"><MapPin size={14} /> {place.region}</p>
                   <p className="mt-3 min-h-12 text-sm leading-6 text-slate-600">{place.description}</p>
-                  <p className="mt-3 rounded-lg bg-[#f3f7f3] px-3 py-2 text-xs leading-5 text-[#1f6b57]"><span className="font-bold">Nearby:</span> {place.dayTrip}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1f6b57]">Explore destination <ArrowRight size={16} /></span>
+                  <p className="mt-3 rounded-lg bg-sage-pale px-3 py-2 text-xs leading-5 text-forest"><span className="font-bold">Nearby:</span> {place.dayTrip}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-forest">Explore destination <ArrowRight size={16} /></span>
                 </div>
               </Link>
             </article>
@@ -656,8 +682,8 @@ export default function Home() {
 
         <div className="mt-20 border-t border-slate-200 pt-14">
           <div className="mb-8 max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b57]">More mountain escapes</p>
-            <h3 className="mt-3 text-2xl font-black text-[#12304a] md:text-3xl">Explore More Destinations in Himachal Pradesh</h3>
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-forest">More mountain escapes</p>
+            <h3 className="mt-3 text-2xl font-black text-ink md:text-3xl">Explore More Destinations in Himachal Pradesh</h3>
             <p className="mt-3 text-sm leading-6 text-slate-500">From easy valley outings to longer high-mountain journeys, find a route that fits your trip.</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -669,21 +695,21 @@ export default function Home() {
 
               return (
               <article key={place.name} className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <Link href={`/destinations/${place.slug}`} className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f6b57]">
+              <Link href={`/destinations/${place.slug}`} className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest">
                 <div className="relative h-44 overflow-hidden">
                   {imageUrl ? (
-                    <Image src={imageUrl} alt={`${place.name}, Himachal Pradesh`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-110" />
+                    <Image src={imageUrl} alt={`${place.name}, Himachal Pradesh`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-500 group-hover:scale-[1.04]" />
                   ) : (
-                    <div className="flex h-full items-center justify-center px-6 text-center text-sm font-semibold text-[#456354]" role="img" aria-label={`Photograph needed: ${place.name}`}>
+                    <div className="flex h-full items-center justify-center px-6 text-center text-sm font-semibold text-forest" role="img" aria-label={`Photograph needed: ${place.name}`}>
                       {missingReason ?? `A verified photograph for ${place.name} is still needed.`}
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071b2d]/45 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent" />
                   <h4 className="absolute bottom-4 left-4 text-xl font-extrabold text-white drop-shadow">{place.name}</h4>
                 </div>
                 <div className="p-4">
                   <p className="min-h-12 text-sm leading-6 text-slate-600">{place.description}</p>
-                  <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500"><span className="font-bold text-[#1f6b57]">Trip idea:</span> {place.tripNote}</p>
+                  <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500"><span className="font-bold text-forest">Trip idea:</span> {place.tripNote}</p>
                 </div>
               </Link>
               <PhotoCreditsDisclosure photo={displayPhoto} destinationName={place.name} imageAvailable={Boolean(imageUrl)} className="px-4 pb-2" />
@@ -697,15 +723,15 @@ export default function Home() {
       <section id="services" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b57]">Everything in one place</p>
-            <h2 className="mt-3 text-3xl font-black text-[#12304a] md:text-4xl">Travel Services</h2>
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-forest">Everything in one place</p>
+            <h2 className="mt-3 text-3xl font-black text-ink md:text-4xl">Travel Services</h2>
             <p className="mt-3 text-slate-500">Everything you need for a comfortable journey.</p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="rounded-2xl border border-slate-100 bg-[#f7f8f5] p-7 transition hover:border-[#1f6b57]/40 hover:shadow-lg">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e6f0e9] text-[#1f6b57]"><Icon size={27} /></div>
-                <h3 className="mt-6 text-lg font-extrabold text-[#12304a]">{title}</h3>
+              <div key={title} className="rounded-2xl border border-slate-100 bg-ivory p-7 transition hover:border-forest/40 hover:shadow-lg">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sage text-forest"><Icon size={27} /></div>
+                <h3 className="mt-6 text-lg font-extrabold text-ink">{title}</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-500">{description}</p>
               </div>
             ))}
@@ -717,32 +743,30 @@ export default function Home() {
         <div className="relative h-[420px] overflow-hidden rounded-3xl">
           <Image src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1100&q=85" alt="Mountain travel landscape" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           <div className="absolute bottom-5 left-5 rounded-2xl bg-white p-5 shadow-xl">
-            <div className="text-2xl font-black text-[#1f6b57]">Your journey</div>
+            <div className="text-2xl font-black text-forest">Your journey</div>
             <div className="text-sm text-slate-500">Our passion, your memories.</div>
           </div>
         </div>
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b57]">Why travel with us</p>
-          <h2 className="mt-4 text-4xl font-black leading-tight text-[#12304a]">Discover more. Worry less. Travel better.</h2>
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-forest">Why travel with us</p>
+          <h2 className="mt-4 text-4xl font-black leading-tight text-ink">Discover more. Worry less. Travel better.</h2>
           <p className="mt-6 leading-8 text-slate-500">We are building a connected travel experience to help travellers discover destinations, explore stays, find transport and plan memorable journeys with local expertise.</p>
           <div className="mt-8 space-y-4">
             {["Personalised travel enquiries", "Local destination knowledge", "Transparent quotations", "Support from planning to journey"].map((item) => (
-              <div key={item} className="flex items-center gap-3 font-semibold text-[#12304a]"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#e6f0e9] text-[#1f6b57]">✓</span>{item}</div>
+              <div key={item} className="flex items-center gap-3 font-semibold text-ink"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-sage text-forest">✓</span>{item}</div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="contact" className="bg-[#12304a] px-5 py-16 text-center text-white">
-        <MessageCircle className="mx-auto text-[#e6a23c]" size={36} />
+      <section id="contact" className="bg-ink px-5 py-16 text-center text-white">
+        <MessageCircle className="mx-auto text-gold" size={36} />
         <h2 className="mt-5 text-3xl font-black">Let&apos;s Plan Your Next Journey</h2>
         <p className="mx-auto mt-4 max-w-xl leading-7 text-white/70">Tell us what you are dreaming of. Our team will help you plan your travel experience.</p>
-        <a href="mailto:travel@example.com" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#e6a23c] px-7 py-4 font-bold text-[#12304a]">Contact Our Team <ArrowRight size={18} /></a>
+        <a href="mailto:travel@example.com" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-4 font-bold text-ink">Contact Our Team <ArrowRight size={18} /></a>
       </section>
 
-      <footer className="bg-[#091d2c] px-5 py-8 text-center text-sm text-white/60">
-        © 2026 Himalayan Trails. Travel Beyond Ordinary.
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

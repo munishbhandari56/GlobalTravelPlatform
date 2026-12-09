@@ -93,7 +93,7 @@ export function JourneySearchSelect({
         autoComplete="off"
         value={inputValue}
         placeholder={placeholder}
-        className="w-full rounded-md bg-transparent text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#1f6b57]/40"
+        className="w-full rounded-md bg-transparent text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
         onFocus={() => {
           setQuery("");
           setActiveIndex(0);
@@ -119,16 +119,16 @@ export function JourneySearchSelect({
                 type="button"
                 role="option"
                 aria-selected={value === option.value}
-                className={`flex min-h-12 w-full items-start justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-[#f3f7f3] focus-visible:outline-2 focus-visible:outline-[#1f6b57] ${activeIndex === index ? "bg-[#f3f7f3]" : ""}`}
+                className={`flex min-h-12 w-full items-start justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-sage-pale focus-visible:outline-2 focus-visible:outline-forest ${activeIndex === index ? "bg-sage-pale" : ""}`}
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => choose(option.value)}
               >
                 <span>
-                  <span className="block text-sm font-bold text-[#12304a]">{option.label}</span>
+                  <span className="block text-sm font-bold text-ink">{option.label}</span>
                   {option.detail && <span className="mt-0.5 block text-xs text-slate-500">{option.detail}</span>}
                 </span>
-                <span className="pt-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1f6b57]">Select</span>
+                <span className="pt-0.5 text-[10px] font-bold uppercase tracking-wide text-forest">Select</span>
               </button>
             ))}
             {matches.length === 0 && <p className="px-3 py-3 text-sm text-slate-500">{emptyMessage}</p>}
@@ -138,7 +138,7 @@ export function JourneySearchSelect({
                 type="button"
                 role="option"
                 aria-selected={value === query.trim()}
-                className={`flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-left text-sm font-semibold text-[#1f6b57] hover:bg-[#f3f7f3] focus-visible:outline-2 focus-visible:outline-[#1f6b57] ${activeIndex === matches.length ? "bg-[#f3f7f3]" : ""}`}
+                className={`flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-left text-sm font-semibold text-forest hover:bg-sage-pale focus-visible:outline-2 focus-visible:outline-forest ${activeIndex === matches.length ? "bg-sage-pale" : ""}`}
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActiveIndex(matches.length)}
                 onClick={() => choose(query.trim())}
@@ -152,7 +152,7 @@ export function JourneySearchSelect({
                 type="button"
                 role="option"
                 aria-selected={value === "__other__"}
-                className="flex min-h-11 w-full items-center rounded-lg border-t border-slate-100 px-3 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-[#f3f7f3] focus-visible:outline-2 focus-visible:outline-[#1f6b57]"
+                className="flex min-h-11 w-full items-center rounded-lg border-t border-slate-100 px-3 py-2 text-left text-sm font-semibold text-slate-600 hover:bg-sage-pale focus-visible:outline-2 focus-visible:outline-forest"
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => choose("__other__")}
               >
